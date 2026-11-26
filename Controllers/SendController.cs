@@ -20,8 +20,8 @@ namespace fppErm.Controllers
 {
     public class SendController : Controller
     {
-        private HttpClient _client = null;
-        private string _baseurl = null;
+        private HttpClient _client =    null;
+        private string _baseurl =       null;
 
         public SendController()
         {
@@ -34,31 +34,96 @@ namespace fppErm.Controllers
         [HttpPost]
         public ActionResult ViewSend()
         {
-            string tender_id =  Request.Form["tenderId"] != null ? Request.Form["tenderId"].ToString() : TempData["tenderId"].ToString();
-            var dwnFlag =       Request.QueryString["download"] != null ? Request.QueryString["download"] : "0";
-            string tref =       Request.QueryString["tref"] != null ? Request.QueryString["tref"] : "0";
-            string fname =      Request.QueryString["fname"] != null ? Request.QueryString["fname"] : "0";
-            ViewBag.Username =  TempData["username"];
-            TempData["tenderId"] = tender_id;
+            string tender_id =      Request.Form["tenderId"] != null ? Request.Form["tenderId"].ToString() : TempData["tenderId"].ToString();
+            var dwnFlag =           Request.QueryString["download"] != null ? Request.QueryString["download"] : "0";
+            string tref =           Request.QueryString["tref"] != null ? Request.QueryString["tref"] : "0";
+            string fname =          Request.QueryString["fname"] != null ? Request.QueryString["fname"] : "0";
+            ViewBag.Username =      TempData["username"];
+            TempData["tenderId"] =  tender_id;
 
-            ViewBag.id = tender_id;
-            string supplier_name = "";
+            ViewBag.id =            tender_id;
+            string supplier_name =  "";
+
+            //Upload edit.
+            viewERMTenderModel editModel =      new viewERMTenderModel();
+            editModel.ermTender =               new MasErmTenderModel_1();
+            editModel.ermRequirements =         new TrnERMRequirements();
+            string uploadEdit =                 Request.QueryString["uploadEdit"] != null ?       Request.QueryString["uploadEdit"] : "0";
+            string tid =                        Request.Form["tid"] != null ?                     Request.Form["tid"].ToString() : "0";
+            string edtcnbno =                   Request.Form["edtcnbno"] != null ?                Request.Form["edtcnbno"].ToString() : "0";
+            string edtsupplyType =              Request.Form["edtsupplyType"] != null ?           Request.Form["edtsupplyType"].ToString() : "0";
+            string edtcommissions =             Request.Form["edtcommissions"] != null ?          Request.Form["edtcommissions"].ToString() : "0";
+            string edtcommissionstype =         Request.Form["edtcommissionstype"] != null ?      Request.Form["edtcommissionstype"].ToString() : "0";
+            string edtfueltype_brown =          Request.Form["edtfueltype_brown"] != null ?       Request.Form["edtfueltype_brown"].ToString() : "0";
+            string edtfueltype_green =          Request.Form["edtfueltype_green"] != null ?       Request.Form["edtfueltype_green"].ToString() : "0";
+            string edtfueltype_carbon =         Request.Form["edtfueltype_carbon"] != null ?      Request.Form["edtfueltype_carbon"].ToString() : "0";
+            string edtfueltype_selectgreen =    Request.Form["edtfueltype_selectgreen"] != null ? Request.Form["edtfueltype_selectgreen"].ToString() : "0";
+            string edtnewlondps =               Request.Form["edtnewlondps"] != null ?            Request.Form["edtnewlondps"].ToString() : "0";
+            string edtanalysisaq =              Request.Form["edtanalysisaq"] != null ?           Request.Form["edtanalysisaq"].ToString() : "0";
+            string edtfillers =                 Request.Form["edtfillers"] != null ?              Request.Form["edtfillers"].ToString() : "0";
+            string edtmopagreement =            Request.Form["edtmopagreement"] != null ?         Request.Form["edtmopagreement"].ToString() : "0";
+
+            string edtreq_companyreg =          Request.Form["edtreq_companyreg"] != null ?       Request.Form["edtreq_companyreg"].ToString() : "0";
+            string edtreq_energytype =          Request.Form["edtreq_energytype"] != null ?       Request.Form["edtreq_energytype"].ToString() : "0";
+            string edtreq_paymentterms =        Request.Form["edtreq_paymentterms"] != null ?     Request.Form["edtreq_paymentterms"].ToString() : "0";
+            string edtreq_contracttype =        Request.Form["edtreq_contracttype"] != null ?     Request.Form["edtreq_contracttype"].ToString() : "0";
+            string edtreq_includedcommission =  Request.Form["edtreq_includedcommission"] != null ? Request.Form["edtreq_includedcommission"].ToString() : "0";
+            string edtreq_paymentduration =     Request.Form["edtreq_paymentduration"] != null ?  Request.Form["edtreq_paymentduration"].ToString() : "0";
+            string edtreq_dcda =                Request.Form["edtreq_dcda"] != null ?             Request.Form["edtreq_dcda"].ToString() : "0";
+            string edtreq_subdeadline =         Request.Form["edtreq_subdeadline"] != null ?      Request.Form["edtreq_subdeadline"].ToString() : "0";
+            string edtreq_comment =             Request.Form["edtreq_comment"] != null ?          Request.Form["edtreq_comment"].ToString() : "0";
+
+            if (uploadEdit.Equals("1"))
+            {
+                editModel.ermTender.id =                  Convert.ToDouble(tid);
+                editModel.ermTender.cnbno =               edtcnbno;
+                editModel.ermTender.supplytype =          edtsupplyType;
+                editModel.ermTender.commission =          Convert.ToDecimal(edtcommissions);
+                editModel.ermTender.commission_type =     edtcommissionstype;
+                editModel.ermTender.fueltype =            (edtfueltype_brown.Equals("0") ? "00" : edtfueltype_brown) +
+                                                          (edtfueltype_green.Equals("0") ? "00" : edtfueltype_green) +
+                                                          (edtfueltype_carbon.Equals("0") ? "00" : edtfueltype_carbon) +
+                                                          (edtfueltype_selectgreen.Equals("0") ? "00" : edtfueltype_selectgreen);
+                editModel.ermTender.newlondps =           edtnewlondps;
+                editModel.ermTender.analysisaq =          edtanalysisaq;
+                editModel.ermTender.fillers =             edtfillers;
+                editModel.ermTender.mopagreement =        edtmopagreement;
+                editModel.ermTender.udte =                DateTime.Now;
+                editModel.ermTender.uusr =                ViewBag.Username;
+            }
+
+            if (uploadEdit.Equals("2"))
+            {
+                editModel.ermTender.id =                        Convert.ToDouble(tid);
+                editModel.ermTender.comp_reg =                  edtreq_companyreg;
+                editModel.ermTender.udte =                      DateTime.Now;
+                editModel.ermTender.uusr =                      ViewBag.Username;
+                editModel.ermRequirements.EnergyType =          edtreq_energytype;
+                editModel.ermRequirements.PaymentTerms =        edtreq_paymentterms;
+                editModel.ermRequirements.ContractType =        edtreq_contracttype;
+                editModel.ermRequirements.IncludedCommission =  edtreq_includedcommission;
+                editModel.ermRequirements.PaymentDuration =     edtreq_paymentduration;
+                editModel.ermRequirements.Dcda_agent =          edtreq_dcda;
+                editModel.ermRequirements.Submission_deadline = Convert.ToDateTime(edtreq_subdeadline);
+
+            }
+            //Upload edit.
 
             _client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+            ViewBag.edtResult =     null;
             try
             {
                 HttpResponseMessage response =  _client.GetAsync("getTenderDetails/getTender?id=" + Convert.ToDouble(tender_id)).Result;
                 var res =                       response.Content.ReadFromJsonAsync<viewERMTenderModel>().Result;
-                nhh nhh = new nhh();
+                nhh nhh =                       new nhh();
                 ViewBag.nhhHeader =             nhh.nhhHeaders;
-                gas gas = new gas();
+                gas gas =                       new gas();
                 ViewBag.gasHeader =             gas.gasHeaders;
 
                 if (res != null)
                 {
                     HttpResponseMessage response1 = _client.GetAsync("getTenderDetails/getSuppliername?id=" + res.ermTender.supplier).Result;
-                    supplier_name =          response1.Content.ReadFromJsonAsync<string>().Result;
+                    supplier_name =                 response1.Content.ReadFromJsonAsync<string>().Result;
                 }
 
                 if (res.ermTender.fueltype != null)
@@ -101,14 +166,20 @@ namespace fppErm.Controllers
                     HttpResponseMessage response2 = _client.GetAsync("getTenderDetails/getSuppliername?id=" + supp.SupplierId).Result;
                     supplist.Add(new ViewSendSupplierModel()
                     {
-                        id = supp.SupplierId.ToString(),
-                        suppliername = response2.Content.ReadFromJsonAsync<string>().Result,
-                        InvitationToTender = supp.InvitationToTender,
-                        EmailIds = supp.EmailIds
+                        id =                supp.SupplierId.ToString(),
+                        suppliername =      response2.Content.ReadFromJsonAsync<string>().Result,
+                        InvitationToTender =supp.InvitationToTender,
+                        EmailIds =          supp.EmailIds
                     });
                 }
-                ViewBag.supplist = supplist;
-                ViewBag.Result =  res;
+                ViewBag.supplist =              supplist;
+                ViewBag.Result =                res;
+                ViewBag.edtResult =             res;
+                ViewBag.edtSubmission_deadline =ViewBag.edtResult.ermRequirements.Submission_deadline.ToString("yyyy-MM-dd");
+                ViewBag.brown =                 ViewBag.edtResult.ermTender.fueltype.Substring(0, 2);
+                ViewBag.green =                 ViewBag.edtResult.ermTender.fueltype.Substring(2, 2);
+                ViewBag.eco =                   ViewBag.edtResult.ermTender.fueltype.Substring(4, 2);
+                ViewBag.selectgreen =           ViewBag.edtResult.ermTender.fueltype.Substring(6, 2);
             }
             catch (Exception ex)
             {
@@ -118,9 +189,9 @@ namespace fppErm.Controllers
             TempData["iconClicked"] =   "";
 
             ViewBag.Result.ermTender.commission =         Math.Round(ViewBag.Result.ermTender.commission, 3);
-            ViewBag.Result.ermRequirements.PaymentTerms = ViewBag.Result.ermRequirements.PaymentTerms.Equals("1") ? "BACS" :
+            ViewBag.PaymentTerms = ViewBag.Result.ermRequirements.PaymentTerms.Equals("1") ? "BACS" :
                                                            ViewBag.Result.ermRequirements.PaymentTerms.Equals("2") ? "DD" : "";
-            ViewBag.Result.ermRequirements.EnergyType =   ViewBag.Result.ermRequirements.EnergyType.Equals("1") ? "Electricity" :
+            ViewBag.EnergyType =   ViewBag.Result.ermRequirements.EnergyType.Equals("1") ? "Electricity" :
                                                            ViewBag.Result.ermRequirements.EnergyType.Equals("2") ? "Electricity" :
                                                             ViewBag.Result.ermRequirements.EnergyType.Equals("3") ? "Gas" : "";
 
@@ -134,7 +205,9 @@ namespace fppErm.Controllers
                 {
                 }
             }
-
+            
+            ViewBag.isSelected =    "selected";
+            ViewBag.isChecked =     "checked";
             return View();
 
         }
@@ -262,7 +335,6 @@ namespace fppErm.Controllers
 
         }
 
-        
         public string CreateItemFromTemplate(viewERMTenderModel emailData, string folderpath)
         {
             string retval = "";
@@ -340,7 +412,6 @@ namespace fppErm.Controllers
             }
             return retval;
         }
-
 
         [HttpPost]
         public ActionResult Download(string tenderref, string fname)

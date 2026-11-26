@@ -6,6 +6,7 @@ using fppErm.Helpers;
 using fppErm.Models;
 using Microsoft.Graph.Models;
 using Neo4j.Driver;
+using Neo4jClient.Cypher;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -14,6 +15,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http.Results;
@@ -44,6 +46,11 @@ namespace fppErm.Controllers
             HttpPostedFileBase monthfile16,
             HttpPostedFileBase monthfile17)
         {
+            if (TempData["username"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+
             ViewBag.analyProc = false;
             ViewBag.Run =       "Run";
             var dwnFlag =       Request.QueryString["download"] != null ? Request.QueryString["download"] : "0";
@@ -218,6 +225,142 @@ namespace fppErm.Controllers
                         }
 
                     }
+
+                    if (supplier.Equals("Brook Green"))
+                    {
+                        try
+                        {
+                            HttpResponseMessage response = await performProcessSSE(filepath12, filepath13, filepath14, filepath15, filepath16, filepath17, tender_id.ToString(), type.ToString(), supplier.ToString());
+
+                            var res = response.Content.ReadFromJsonAsync<IEnumerable<sseSCModel>>().Result;
+
+                            if (res != null)
+                            {
+                                List<sseSCModel> res1 = new List<sseSCModel>();
+                                List<sseSCModel> res2 = new List<sseSCModel>();
+                                List<sseSCModel> res3 = new List<sseSCModel>();
+
+                                foreach (var results in res)
+                                {
+                                    if (Convert.ToInt32(results.noof_months) >= 0 && Convert.ToInt32(results.noof_months) <= 12)
+                                    {
+                                        res1.Add(results);
+                                    }
+                                    else if (Convert.ToInt32(results.noof_months) >= 13 && Convert.ToInt32(results.noof_months) <= 24)
+                                    {
+                                        res2.Add(results);
+                                    }
+                                    else if (Convert.ToInt32(results.noof_months) >= 25 && Convert.ToInt32(results.noof_months) <= 36)
+                                    {
+                                        res3.Add(results);
+                                    }
+
+                                }
+
+                                ViewBag.Result1 = res1;
+                                ViewBag.Result2 = res2;
+                                ViewBag.Result3 = res3;
+
+                                if (res1.Count > 0 || res2.Count > 0 || res3.Count > 0)
+                                    ViewBag.analyProc = true;
+                            }
+                        }
+                        catch (TaskCanceledException ex)
+                        {
+
+                        }
+
+                    }
+
+                    if (supplier.Equals("Crown"))
+                    {
+                        try
+                        {
+                            HttpResponseMessage response = await performProcessSSE(filepath12, filepath13, filepath14, filepath15, filepath16, filepath17, tender_id.ToString(), type.ToString(), supplier.ToString());
+
+                            var res = response.Content.ReadFromJsonAsync<IEnumerable<sseSCModel>>().Result;
+
+                            if (res != null)
+                            {
+                                List<sseSCModel> res1 = new List<sseSCModel>();
+                                List<sseSCModel> res2 = new List<sseSCModel>();
+                                List<sseSCModel> res3 = new List<sseSCModel>();
+
+                                foreach (var results in res)
+                                {
+                                    if (Convert.ToInt32(results.noof_months) >= 0 && Convert.ToInt32(results.noof_months) <= 12)
+                                    {
+                                        res1.Add(results);
+                                    }
+                                    else if (Convert.ToInt32(results.noof_months) >= 13 && Convert.ToInt32(results.noof_months) <= 24)
+                                    {
+                                        res2.Add(results);
+                                    }
+                                    else if (Convert.ToInt32(results.noof_months) >= 25 && Convert.ToInt32(results.noof_months) <= 36)
+                                    {
+                                        res3.Add(results);
+                                    }
+
+                                }
+
+                                ViewBag.Result1 = res1;
+                                ViewBag.Result2 = res2;
+                                ViewBag.Result3 = res3;
+
+                                if (res1.Count > 0 || res2.Count > 0 || res3.Count > 0)
+                                    ViewBag.analyProc = true;
+                            }
+                        }
+                        catch (TaskCanceledException ex)
+                        {
+
+                        }
+                    }
+
+                    if (supplier.Equals("SEFE Energy"))
+                    {
+                        try
+                        {
+                            HttpResponseMessage response = await performProcess(filepath12, filepath13, filepath14, filepath15, filepath16, filepath17, tender_id.ToString(), type.ToString(), supplier.ToString());
+
+                            var res =                       response.Content.ReadFromJsonAsync<IEnumerable<sseSCModel>>().Result;
+
+                            if (res != null)
+                            {
+                                List<sseSCModel> res1 = new List<sseSCModel>();
+                                List<sseSCModel> res2 = new List<sseSCModel>();
+                                List<sseSCModel> res3 = new List<sseSCModel>();
+
+                                foreach (var results in res)
+                                {
+                                    if (Convert.ToInt32(results.noof_months) >= 0 && Convert.ToInt32(results.noof_months) <= 12)
+                                    {
+                                        res1.Add(results);
+                                    }
+                                    else if (Convert.ToInt32(results.noof_months) >= 13 && Convert.ToInt32(results.noof_months) <= 24)
+                                    {
+                                        res2.Add(results);
+                                    }
+                                    else if (Convert.ToInt32(results.noof_months) >= 25 && Convert.ToInt32(results.noof_months) <= 36)
+                                    {
+                                        res3.Add(results);
+                                    }
+
+                                }
+
+                                ViewBag.Result1 = res1;
+                                ViewBag.Result2 = res2;
+                                ViewBag.Result3 = res3;
+
+                                if (res1.Count > 0 || res2.Count > 0 || res3.Count > 0)
+                                    ViewBag.analyProc = true;
+                            }
+                        }
+                        catch (TaskCanceledException ex)
+                        {
+
+                        }
+                    }
                 }
             }
             else
@@ -332,6 +475,11 @@ namespace fppErm.Controllers
         [HttpPost]
         public ActionResult readXLSX(HttpPostedFileBase uploadedFile)
         {
+            if (TempData["username"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+
             TempData.Keep();
             nhh n =                             new nhh();
             gas g =                             new gas();
@@ -723,14 +871,37 @@ namespace fppErm.Controllers
             return File(bytes, "application/octet-stream", destfilename);
         }
 
+        [HttpPost]
+        public ActionResult Download_multiFile()
+        {
+            string sourcefilename = String.Empty;
+            string destfilename =   "MultiAnalysis_"+DateTime.Now.ToString("ddMMyyyyHHSS")+".xlsx";
+            sourcefilename =        "MultiAnalysis.xlsx";
+
+            //Build the File Path.
+            string path = Path.Combine(Server.MapPath("~/Analysis"), "Temp", sourcefilename);
+
+            //Read the File data into Byte Array.
+            byte[] bytes = System.IO.File.ReadAllBytes(path);
+
+            //Send the File to Download.
+            return File(bytes, "application/octet-stream", destfilename);
+        }
+
         public ActionResult MultiAnalysisPage()
         {
+            if (TempData["username"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+
             string suppid =         Request.QueryString["suppId"];
             string suppIdremove =   Request.QueryString["suppIdremove"];
             string searchclick =    Request.QueryString["searchclick"];
             string runreport =      Request.QueryString["runreport"];
             string supplytype =     Request.Form["supplytype"];
             var tmpSid =            (List<string>)TempData["suppid"];
+            int dwnFlag =           Request.QueryString["dwnFlag"] != null ? Request.QueryString["dwnFlag"].Trim().Length > 0 ? Convert.ToInt32(Request.QueryString["dwnFlag"]): 0 : 0;
 
             HttpClient client =  new HttpClient();
             client.BaseAddress = new Uri(_baseurl);
@@ -770,11 +941,12 @@ namespace fppErm.Controllers
 
             if (runreport == "1")
             {
+                var uploadPath = Server.MapPath("~/Analysis");
                 List<MultiAnalysisModel> multiAnalyses = new List<MultiAnalysisModel>();
 
                 foreach (string s in tmpSid)
                 {
-                    multiAnalyses.Add(new MultiAnalysisModel { tenderid = s });
+                    multiAnalyses.Add(new MultiAnalysisModel { tenderid = s, filepath= uploadPath.ToString() });
                 }
 
                 JsonContent content =           JsonContent.Create(multiAnalyses);
@@ -830,6 +1002,19 @@ namespace fppErm.Controllers
             ViewBag.SupplyType =        TempData["supplyType"];
             ViewBag.SuppTypeSelected =  "selected";
             ViewBag.ActionDisabled =    "disabled";
+
+            if (dwnFlag == 1)
+            {
+                try
+                {
+                    return Download_multiFile();
+                }
+                catch (Exception ex)
+                {
+                }
+
+            }
+
             return View();
         }
 

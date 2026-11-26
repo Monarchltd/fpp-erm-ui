@@ -32,6 +32,11 @@ namespace fppErm.Controllers
         [HttpPost]
         public ActionResult NotesPage()
         {
+            if (TempData["username"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+
             var tender_id =             Request.Form["tenderId"] != null ? Request.Form["tenderId"].ToString().Trim().Length > 0 ? Request.Form["tenderId"] : Request.QueryString["tender_id"] : "0";
             var notes_new =             Request.Form["notesNew"];
             var notes_update =          Request.Form["notesUpdate"];

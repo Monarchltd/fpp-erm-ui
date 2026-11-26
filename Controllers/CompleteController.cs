@@ -33,6 +33,11 @@ namespace fppErm.Controllers
         [HttpPost]
         public ActionResult CompletePage(HttpPostedFileBase req_uploadFile_1, HttpPostedFileBase req_uploadFile_2, HttpPostedFileBase req_uploadFile_3, HttpPostedFileBase req_uploadFile_4)
         {
+            if (TempData["username"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+
             string req_comment =            Request.Form["req_comment"];
             string req_companyreg =         Request.Form["req_companyreg"];
             string req_energytype =         Request.Form["req_energytype"];

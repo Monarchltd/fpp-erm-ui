@@ -25,8 +25,13 @@ namespace fppErm.Controllers
         // GET: Requirements
         public ActionResult NewRequirements(HttpPostedFileBase req_uploadFile_1, HttpPostedFileBase req_uploadFile_2, HttpPostedFileBase req_uploadFile_3, HttpPostedFileBase req_uploadFile_4)
         {
-            ViewBag.suppandates = Request.QueryString["suppandates"] != null ? Request.QueryString["suppandates"] : "0";
-            NewTenderModel newtender =      (NewTenderModel)TempData["NEWTENDER"];
+            if (TempData["username"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+
+            ViewBag.suppandates =      Request.QueryString["suppandates"] != null ? Request.QueryString["suppandates"] : "0";
+            NewTenderModel newtender = (NewTenderModel)TempData["NEWTENDER"];
 
             HttpClient client =             new HttpClient();
             client.BaseAddress =            new Uri(_baseurl);
@@ -87,16 +92,16 @@ namespace fppErm.Controllers
                 }
 
                 //Request parameters.
-                string conDura = Request.Params["conDura"] != null ? Request.Params["conDura"] : "0";
-                string suppId = Request.Params["suppId"] != null ? Request.Params["suppId"] : "0";
-                var bill_comment = Request.Form["req_billingtxt"];
-                var req_contractenddate = Request.Form["req_contractenddate"];
+                string conDura =            Request.Params["conDura"] != null ? Request.Params["conDura"] : "0";
+                string suppId =             Request.Params["suppId"] != null ? Request.Params["suppId"] : "0";
+                var bill_comment =          Request.Form["req_billingtxt"];
+                var req_contractenddate =   Request.Form["req_contractenddate"];
                 var req_contractstartdate = Request.Form["req_contractstartdate"];
-                var req_dcda = Request.Form["req_dcda"];
-                var req_subdeadline = Request.Form["req_subdeadline"];
-                var req_paymentduration = Request.Form["req_paymentduration"];
-                var req_energytype = Request.Form["req_energytype"];
-                var req_paymentterms = Request.Form["req_paymentterms"];
+                var req_dcda =              Request.Form["req_dcda"];
+                var req_subdeadline =       Request.Form["req_subdeadline"];
+                var req_paymentduration =   Request.Form["req_paymentduration"];
+                var req_energytype =        Request.Form["req_energytype"];
+                var req_paymentterms =      Request.Form["req_paymentterms"];
 
                 string req_contractduration = "";
 
@@ -136,8 +141,8 @@ namespace fppErm.Controllers
                                 {
                                     id = cid,
                                     startDate = Convert.ToDateTime(req_contractstartdate).ToString("dd/MM/yyyy"),
-                                    endDate = Convert.ToDateTime(req_contractenddate).ToString("dd/MM/yyyy"),
-                                    duration = iDays
+                                    endDate =   Convert.ToDateTime(req_contractenddate).ToString("dd/MM/yyyy"),
+                                    duration =  iDays
                                 });
 
                                 req_contractduration += iDays.ToString();
@@ -145,29 +150,29 @@ namespace fppErm.Controllers
                         }
 
                         TempData["tmpStartEndDateModel"] = tmpStartEndDateModel;
-                        ViewBag.tmpStartEndDateModel = tmpStartEndDateModel;
+                        ViewBag.tmpStartEndDateModel =     tmpStartEndDateModel;
                     }
                 }
 
                 ViewBag.req_contractstartdate = req_contractstartdate;
-                ViewBag.req_contractenddate = req_contractenddate;
-                ViewBag.req_contractduration = req_contractduration;
-                ViewBag.Username = TempData["username"];
-                ViewBag.supplierList = suppList1.Select(x => new SelectListItem { Value = x.id.ToString(), Text = x.name }).ToList(); // TempData["supplierList"];
-                TempData["supplierList"] = ViewBag.supplierList;
-                ViewBag.req_dcda = req_dcda;
-                ViewBag.req_subdeadline = req_subdeadline;
-                ViewBag.req_paymentduration = req_paymentduration;
-                ViewBag.req_energytype = req_energytype;
-                ViewBag.req_paymentterms = req_paymentterms;
-                ViewBag.req_energytypeSel = "selected";
-                ViewBag.req_paymenttermsSel = "selected";
-                ViewBag.req_uploadFile_1 = req_uploadFile_1 != null ? req_uploadFile_1 : null;
-                ViewBag.req_uploadFile_2 = req_uploadFile_2;
-                ViewBag.req_uploadFile_3 = req_uploadFile_3;
-                ViewBag.req_uploadFile_4 = req_uploadFile_4;
+                ViewBag.req_contractenddate =   req_contractenddate;
+                ViewBag.req_contractduration =  req_contractduration;
+                ViewBag.Username =              TempData["username"];
+                ViewBag.supplierList =          suppList1.Select(x => new SelectListItem { Value = x.id.ToString(), Text = x.name }).ToList(); // TempData["supplierList"];
+                TempData["supplierList"] =      ViewBag.supplierList;
+                ViewBag.req_dcda =              req_dcda;
+                ViewBag.req_subdeadline =       req_subdeadline;
+                ViewBag.req_paymentduration =   req_paymentduration;
+                ViewBag.req_energytype =        req_energytype;
+                ViewBag.req_paymentterms =      req_paymentterms;
+                ViewBag.req_energytypeSel =     "selected";
+                ViewBag.req_paymenttermsSel =   "selected";
+                ViewBag.req_uploadFile_1 =      req_uploadFile_1 != null ? req_uploadFile_1 : null;
+                ViewBag.req_uploadFile_2 =      req_uploadFile_2;
+                ViewBag.req_uploadFile_3 =      req_uploadFile_3;
+                ViewBag.req_uploadFile_4 =      req_uploadFile_4;
 
-                var master_supplierlist = (IEnumerable<MasErmSupplierModel>)TempData["masterSupplierList"];
+                var master_supplierlist =       (IEnumerable<MasErmSupplierModel>)TempData["masterSupplierList"];
 
                 List<SuppSubmissionModel> lst_ssModel = new List<SuppSubmissionModel>();
                 int lst_ssModel_index = 1;
@@ -199,7 +204,7 @@ namespace fppErm.Controllers
                         {
                             if (itm.Value == Request.Form["reqSupplier"])
                             {
-                                ssModel.id = Convert.ToInt32(itm.Value);
+                                ssModel.id =            Convert.ToInt32(itm.Value);
                                 ssModel.supplier_name = itm.Text;
                             }
                         }
@@ -235,7 +240,7 @@ namespace fppErm.Controllers
                     if (ssModel.id > 0)
                     {
                         ssModel.invitation_subject = Request.Form["invitationtotender"];
-                        ssModel.emailids = ViewBag.SupplierEmail;
+                        ssModel.emailids =           ViewBag.SupplierEmail;
 
                         int exist = lst_ssModel.Where(i => i.invitation_subject == ssModel.invitation_subject && i.emailids == ssModel.emailids).Count();
 
@@ -250,25 +255,24 @@ namespace fppErm.Controllers
                     if (lst_ssModel.Count > 0)
                     {
                         ViewBag.SubmissionSuppliers = lst_ssModel;
-                        ViewBag.Disabled = "disabled";
+                        ViewBag.Disabled =            "disabled";
                     }
                 }
 
                 if (TempData["NEWTENDER"] != null)
                 {
-                    //NewTenderModel newtender =      (NewTenderModel)TempData["NEWTENDER"];
-                    MasErmTenderModel_3 masTender = (MasErmTenderModel_3)TempData["ANALYSIS"];
+                    MasErmTenderModel_3 masTender =     (MasErmTenderModel_3)TempData["ANALYSIS"];
 
-                    newtender.uploadPage.companyreg = masTender.MasErmNetworkModel.registration_no;
-                    TempData["NEWTENDER"] = newtender;
+                    newtender.uploadPage.companyreg =   masTender.MasErmNetworkModel.registration_no;
+                    TempData["NEWTENDER"] =             newtender;
 
-                    ViewBag.NewTender = newtender;
-                    ViewBag.companyreg = newtender.uploadPage.companyreg;
+                    ViewBag.NewTender =                 newtender;
+                    ViewBag.companyreg =                newtender.uploadPage.companyreg;
 
                     //Elec-1, Gas-2, Water-3
-                    ViewBag.req_energytype = newtender.uploadPage.commissions_type.Equals("1") ? "1" :
-                                                    newtender.uploadPage.commissions_type.Equals("2") ? "1" :
-                                                        newtender.uploadPage.commissions_type.Equals("3") ? "2" : "3";
+                    ViewBag.req_energytype =            newtender.uploadPage.commissions_type.Equals("1") ? "1" :
+                                                                newtender.uploadPage.commissions_type.Equals("2") ? "1" :
+                                                                    newtender.uploadPage.commissions_type.Equals("3") ? "2" : "3";
 
                     if (newtender.uploadPage.commissions_type.Equals("1"))
                         ViewBag.IncludeCommission = "£ " + newtender.uploadPage.commissions + "( £/pa )";
@@ -295,24 +299,27 @@ namespace fppErm.Controllers
                     var currsupplier = ((List<SelectListItem>)ViewBag.supplierList).Where(i => i.Value == ssModel.id.ToString()).FirstOrDefault();
 
                     //int total_noofsites =   masTender.MasErmTenderMsnModel_s.Count();
-                    int total_noofsites = masTender.TrnERMTenderDetails.Count();
+                    int total_noofsites = masTender.supplytype.Equals("1") ? masTender.TrnERMTenderDetails.Count() :
+                                          masTender.supplytype.Equals("2") ? masTender.TrnERMTenderDetails.Count() :
+                                          masTender.supplytype.Equals("3") ? masTender.TrnERMTenderDetailsGAS.Count() : 0;
 
                     if (currsupplier != null && ssModel != null)
                     {
+                        string cnbno = newtender.uploadPage.analysisaq.Substring(0, 3) + (newtender.uploadPage.cnbno.ToLower().Contains("mon-") ? newtender.uploadPage.cnbno.Trim().Replace("mon-", "") : newtender.uploadPage.cnbno.Trim());
+
                         //Invitation to Tender.
                         ViewBag.Invitationtotender = "Invitation to Tender - " +
-                                                        (newtender.uploadPage.supplytype == "1" ? "Electric" : newtender.uploadPage.supplytype == "2" ? "Electric" : "Gas") + " ITT" + " - " +
-                                                        ssModel.supplier_name + " " + DateTime.Now.DayOfWeek.ToString().Substring(0, 3) + "-" + DateTime.Now.Hour + DateTime.Now.Minute + DateTime.Now.Second + " (" +
-                                                        "Current Supplier - " + currsupplier.Text + ") " +
-                                                        "(" + total_noofsites + " " + (total_noofsites > 1 ? "Sites" : "Site") + ") " + ConfigurationManager.AppSettings["ERM_DPSREF"];
+                                                     (newtender.uploadPage.supplytype == "1" ? "Electric" : newtender.uploadPage.supplytype == "2" ? "Electric" : "Gas") + " ITT" + " - " +
+                                                     masTender.MasErmNetworkModel.name + " " + cnbno + " (" +
+                                                     "Current Supplier - " + currsupplier.Text + ") " +
+                                                     "(" + total_noofsites + " " + (total_noofsites > 1 ? "Sites" : "Site") + ") " + ConfigurationManager.AppSettings["ERM_DPSREF"];
                     }
 
                 }
 
                 TempData["SuppSubmissionModel"] = lst_ssModel;
-
-                ViewBag.req_billingtxt = ConfigurationManager.AppSettings["ERM_BILLING"].ToString();
-                TempData["username"] = ViewBag.Username;
+                ViewBag.req_billingtxt =          ConfigurationManager.AppSettings["ERM_BILLING"].ToString();
+                TempData["username"] =            ViewBag.Username;
                 TempData.Keep();
             }
             catch (Exception ex)

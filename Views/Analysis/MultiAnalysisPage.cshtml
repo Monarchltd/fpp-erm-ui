@@ -144,16 +144,24 @@
                     </tbody>
                 </table>
             </div>
-            <br />
-            @{
-                if (ViewBag.analyProc == true)
-                {
-                    <button href="#" type="submit" class="btn btn-success btn-sm">
-                        Download Multi-Analysis Template
-                    </button>
-                }
-            }
-
+            <div class="row">
+                <div class="col">
+                    @{
+                        if (ViewBag.analyProc == true)
+                        {
+                            <button href="#" type="submit" class="btn btn-success btn-sm" formaction="@Url.Action("MultiAnalysisPage", "Analysis", new { dwnFlag="1" })">
+                                Download Multi-Analysis Template
+                            </button>
+                        }
+                    }
+                </div>
+                <div class="col">
+                </div>
+                <div class="col">
+                </div>
+                <div class="col">
+                </div>
+            </div>
         </div>
         <div class="card-footer text-muted">
             @{

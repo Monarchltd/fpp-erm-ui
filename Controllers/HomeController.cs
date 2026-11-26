@@ -28,6 +28,11 @@ namespace fppErm.Controllers
 
         public ActionResult Index()
         {
+            if (TempData["username"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+
             string tender_id =          Request.QueryString["tender_id"] != null ? Request.QueryString["tender_id"].ToString() : "";
             string deleteflag =         Request.QueryString["deleteflag"] != null ? Request.QueryString["deleteflag"].ToString() : "";
             string deleteConfirmflag=   Request.QueryString["deleteConfirmflag"] != null ? Request.QueryString["deleteConfirmflag"].ToString() : "";
