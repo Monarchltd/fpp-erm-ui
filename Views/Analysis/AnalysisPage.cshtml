@@ -58,11 +58,26 @@
                 <h5 class="card-title">Tender Analysis</h5>
                 <div class="row">
                     <div class="col">
+                        <font size="3" color="brown"><b>*** IMPORTANT : Upload the pricing files sent by the supplier <font color="blue">@TempData["supplier"]</font> for supply type <font color="blue">@TempData["type"]</font></b> ***</font>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
                         CNB No  :
                     </div>
                     <div class="col">
-                        <input type="hidden" name="CnbNo" value="@TempData["CnbNo"]"/>
+                        <input type="hidden" name="CnbNo" value="@TempData["CnbNo"]" />
                         <font color="brown">@TempData["CnbNo"]</font>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        Client Name:
+                    </div>
+                    <div class="col">
+                        <input type="hidden" name="clientName" value="@TempData["clientName"]" />
+                        <font color="brown">@TempData["clientName"]</font><br />
                     </div>
                 </div>
                 <div class="row">
@@ -83,6 +98,7 @@
                         <font color="brown">@TempData["type"]</font>
                     </div>
                 </div>
+
             </div>
             <div class="card-body">
                 <div id="completed" class="container tab-pane active">
@@ -268,11 +284,12 @@
                 </div>
             </div>
         </div>
+        <br/>
     <div class="card-footer text-muted">
     @{ 
         if (@ViewBag.Message != null)
         {
-            <label>@ViewBag.Message</label>
+            <font color="red">Message : <label>@ViewBag.Message</label></font>
         }
     }
 

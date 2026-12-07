@@ -1,0 +1,27 @@
+﻿Build Version 1.12
+------------------
+#
+#
+Dated on 13/11/2026
+#
+#
+ISSUE:	Just to let you know that 'last bill date' and 'last bill date supplier' are not necessary to halt the process if blank, these 
+		are quite common and we don't need these two columns to populate the analysis template. Also it is quite common for location ref 
+		to be duplicated as well (more than one MPAN per location) so this shouldn't be a factor holding up the processing of the tenders 
+		that we run
+
+FIX:	Fixed the blank values are accepted.
+#
+#
+ISSUE:	If the current supplier is EDF pleas can the standing charges of the current be ran through the priceloader, I think this was mentioned 
+		on the word document sent but I have noticed this again and the current Standing charges are just copied and pasted over which is 
+		incorrect. See below. If the supplier is not EDF please do following calculation (Standing charge X 365/1200) e.g. if ecotriciy BG, 
+		SSE are stupplier
+		Does this apply only for HH / NHH? Yes
+
+FIX:	Applied the formula for HH / NHH for non edf suppliers, (standing charge * 365) / 1200.
+#
+#
+
+
+

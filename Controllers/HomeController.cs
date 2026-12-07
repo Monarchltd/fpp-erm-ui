@@ -37,6 +37,8 @@ namespace fppErm.Controllers
             string deleteflag =         Request.QueryString["deleteflag"] != null ? Request.QueryString["deleteflag"].ToString() : "";
             string deleteConfirmflag=   Request.QueryString["deleteConfirmflag"] != null ? Request.QueryString["deleteConfirmflag"].ToString() : "";
 
+            TempData["iconClicked"] =   deleteflag.Equals("") ? "none" : "delete";
+
             ViewBag.Username =          TempData["username"];
             TempData["tenderId"] =      tender_id;
 

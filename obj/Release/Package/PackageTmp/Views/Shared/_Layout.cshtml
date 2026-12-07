@@ -11,6 +11,7 @@
     @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
+
     <style>
         /* Add custom styles for the container */
         .container {
@@ -25,7 +26,7 @@
     <nav class="navbar navbar-expand-lg navbar-toggleable-sm navbar-dark bg-info">
         <div class="container">
             <br />
-            <button class="btn btn-warning btn-sm justify-content-start"><b>ERM Module</b><br /><font size="2">Beta Ver 1.12</font></button>
+            <button class="btn btn-warning btn-sm justify-content-start"><b>ERM Module</b><br /><font size="2">Beta Ver 1.13</font></button>
             <div class="text-dark">
                 @Html.ActionLink("Tenders View", "Index", "Home", new { area = "" }, new { @class = "btn btn-outline-dark btn-sm" })
             </div>
@@ -40,13 +41,23 @@
                 <ul class="navbar-nav flex-grow-1">
                     @*<li>@Html.ActionLink("Dashboard", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
                 <li>@Html.ActionLink("New Tender", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>*@
-                    <li>@Html.ActionLink("Logout", "Login", "Home", new { area = "" }, new { @class = "btn btn-outline-danger btn-sm" })</li>
+                    @*<li>@Html.ActionLink("Logout", "Login", "Home", new { area = "" }, new { @class = "btn btn-outline-danger btn-sm" })</li>*@
                 </ul>
             </div>
-            <button class="btn btn-dark btn-sm">@ViewBag.Username</button>
             <input type="hidden" name="username" value=@ViewBag.Username />
+            <div>
+                @Html.ActionLink("Logout", "Login", "Home", new { area = "" }, new { @class = "btn btn-danger btn-sm" })
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    @ViewBag.Username
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Logout</a></li>
+                </ul>
+            </div>
         </div>
-</nav>
+    </nav>
     <div class="container body-content">
 
         @RenderBody()
@@ -59,5 +70,7 @@
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
+
+    
 </body>
 </html>

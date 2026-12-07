@@ -1,0 +1,960 @@
+﻿
+@{
+    ViewBag.Title = "View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/css/bootstrap-datepicker.min.css" />
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
+
+<style>
+    .tableFixHead {
+        overflow: auto;
+        height: 100px;
+    }
+
+        .tableFixHead thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+    /* Just common table stuff. Really. */
+    table {
+        border - collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        padding: 8px 16px;
+    }
+
+    th {
+        background: #eee;
+    }
+
+    h6 {
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid #000;
+        line-height: 0.1em;
+    }
+
+        h6 span {
+            background: #fff;
+            padding: 0 10px;
+        }
+</style>
+
+<main aria-labelledby="title">
+    @using (Html.BeginForm("ViewSend", "Send", FormMethod.Post, new { enctype = "multipart/form-data", @class = "was-validated" }))
+    {
+
+        <div class="card text-left">
+            <div class="card-header">
+                <h5 class="card-title">View & Edit</h5>
+                Tender Id: <font color="brown">@ViewBag.id</font>
+            </div>
+
+            <div class="card-body">
+                <div id="completed" class="container tab-pane active">
+                    <br>
+                    <div class="row" style="background-color:aliceblue">
+                        <h6>
+                            <span>
+                                Upload details&nbsp;
+                                <a href="#" onclick="showEditModal('@ViewBag.HhnhhGas', '@ViewBag.id', 'Upload Details');">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-border-width" viewBox="0 0 16 16">
+                                        <path d="M0 3.5A.5.5 0 0 1 .5 3h15a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 5A.5.5 0 0 1 .5 8h15a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 4a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5" />
+                                    </svg>
+                                </a>
+                            </span>
+                        </h6>
+                        <div class="col">
+                            CNB No
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermHeader.CnbNo</label>
+                            </div>
+                            <div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Utility (Energy Type)
+                            <div>
+                                <label style="color:blue">@ViewBag.HhnhhGas</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Commissions
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermTender.commission</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Newlon DPS
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermTender.newlondps</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Fuel Type
+                            <div>
+                                <label style="color:blue">@ViewBag.FuelType</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Analysis AQ
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermTender.analysisaq</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="background-color: aliceblue">
+                        <div class="col">
+                            Matrix Pricing
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermTender.fillers</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            MOP Agreement in place
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermTender.mopagreement</label>
+                            </div>
+
+                            @*End Date / Length
+                <div>
+                    <label style="color:blue">@ViewBag.Result.ermRequirements.PaymentDuration</label>
+                </div>*@
+                        </div>
+                        <div class="col">
+                        </div>
+                        <div class="col">
+                        </div>
+                        <div class="col">
+                        </div>
+                        <div class="col">
+                        </div>
+                    </div>
+                    <br />
+
+                    <div class="row">
+                        <h6><span>Analysis details</span></h6>
+                        <div class="row">
+                            <div class="col">
+                                Client
+                                <p>@ViewBag.Result.ermNetwork.name</p>
+                            </div>
+                            <div class="col">
+                                Consultant
+                                <p>@ViewBag.Result.ermNetwork.consultant</p>
+                            </div>
+                            <div class="col">
+                                Email
+                                <p>@ViewBag.Result.ermNetwork.corremail</p>
+                            </div>
+                            <div class="col">
+                                Head Office
+                                <p>@ViewBag.Result.ermNetwork.headaddress1</p>
+                            </div>
+                            <div class="col">
+                                Billing Address
+                                <p>@ViewBag.Result.ermNetwork.corraddress1</p>
+                            </div>
+                            <div class="col">
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+
+                    <div class="row" style="background-color: aliceblue">
+                        <h6>
+                            Requirements details&nbsp;
+                            <a href="#" onclick="showReqEditModal('@ViewBag.HhnhhGas', '@ViewBag.id', 'Requirements Details');">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-border-width" viewBox="0 0 16 16">
+                                    <path d="M0 3.5A.5.5 0 0 1 .5 3h15a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 5A.5.5 0 0 1 .5 8h15a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 4a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5" />
+                                </svg>
+                            </a>
+                        </h6>
+                        <div class="col">
+                            Company Registration
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermTender.comp_reg</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Energy Types(s)
+                            <div>
+                                <label style="color:blue">@ViewBag.EnergyType</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Payment Terms (s)
+                            <div>
+                                <label style="color:blue">@ViewBag.PaymentTerms</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Contract Types
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermRequirements.ContractType</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Included Commission
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermRequirements.IncludedCommission</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Payment Durations (s)
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermRequirements.PaymentDuration</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="background-color: aliceblue">
+                        <div class="col">
+                            DC/DA Agent
+                            <div>
+                                <label style="color:blue">@{ @ViewBag.Result.ermRequirements.Dcda_agent }</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Submission Deadline
+                            <div>
+                                <label style="color:blue">
+                                    @{
+                                        @ViewBag.Result.ermRequirements.Submission_deadline.ToString("dd/MM/yyyy")
+                                    }
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            Submission Email
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermRequirements.Billing</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                        </div>
+                        <div class="col">
+                        </div>
+                        <div class="col">
+                        </div>
+                    </div>
+                    <br />
+
+                    <div class="row">
+                        <h6>
+                            Supplier Details&nbsp;
+                            <a href="#" onclick="showSuppEditModal('@ViewBag.HhnhhGas', '@ViewBag.id', 'Supplier Details');">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-border-width" viewBox="0 0 16 16">
+                                    <path d="M0 3.5A.5.5 0 0 1 .5 3h15a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 5A.5.5 0 0 1 .5 8h15a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 4a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5" />
+                                </svg>
+                            </a>
+                        </h6>
+                        @{
+                            foreach (var itm in @ViewBag.supplist)
+                            {
+                                <div class="col">
+                                    Supplier
+                                    <div>
+                                        <label style="color:blue">@itm.suppliername</label>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    Invitation to Tender
+                                    <div>
+                                        <label style="color:blue">@itm.InvitationToTender</label>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    Email Id's
+                                    <div>
+                                        <label style="color:blue">@itm.EmailIds</label>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                </div>
+                                <div class="col">
+                                </div>
+                                <div class="col">
+                                </div>
+                            }
+                        }
+                    </div>
+                    <br />
+
+                    <div class="row" style="background-color: aliceblue">
+                        <h6>
+                            Contract Duration&nbsp;
+                            <a href="#" onclick="showedtConduration('@ViewBag.HhnhhGas', '@ViewBag.id', 'Contract Duration');">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-border-width" viewBox="0 0 16 16">
+                                    <path d="M0 3.5A.5.5 0 0 1 .5 3h15a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 5A.5.5 0 0 1 .5 8h15a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 4a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5" />
+                                </svg>
+                            </a>
+                        </h6>
+                        <div class="col">
+                            Contract Start Date
+                        </div>
+                        <div class="col">
+                            Contract End Date
+                        </div>
+                        <div class="col">
+                            Duration in days
+                        </div>
+                        <div class="col">
+                            Contract Duration (s)
+                        </div>
+                        <div class="col">
+                            Contract Start Date
+                        </div>
+                        <div class="col">
+                            Contract End Date
+                        </div>
+                    </div>
+                    @{
+                        bool bflag = true;
+                        foreach (var itm in @ViewBag.Result.ermContractDuration)
+                        {
+                            <div class="row" style="background-color: aliceblue;">
+
+                                <div class="col">
+                                    @{
+                                        <label style="color:blue">@itm.StartDate.ToString("dd/MM/yyyy")</label>
+                                    }
+                                </div>
+                                <div class="col justify-content-start">
+                                    @{
+                                        <label style="color:blue">@itm.EndDate.ToString("dd/MM/yyyy")</label>
+                                    }
+                                </div>
+                                <div class="col">
+                                    <label style="color:blue">@itm.Duration</label>
+                                </div>
+                                <div class="col">
+                                    @if (bflag)
+                                    {
+                                        <label style="color:blue">@ViewBag.Result.ermRequirements.ContractDuration</label>
+                                    }
+                                </div>
+                                <div class="col">
+                                    @if (bflag)
+                                    {
+                                        <label style="color:blue">@ViewBag.Result.ermRequirements.Contract_startdate.ToString("dd/MM/yyyy")</label>
+                                    }
+                                </div>
+                                <div class="col">
+                                    @if (bflag)
+                                    {
+                                        <label style="color:blue">@ViewBag.Result.ermRequirements.Contract_enddate.ToString("dd/MM/yyyy")</label>
+                                    }
+                                </div>
+                            </div>
+                            bflag = false;
+                        }
+                    }
+                    <br />
+
+                    <div class="row">
+                        <h6><span>Files uploaded details</span></h6>
+                        @{
+                            foreach (var itm in ViewBag.Result.ermUploads)
+                            {
+                                <div class="col">
+                                    @itm.heading&nbsp;
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-border-width" viewBox="0 0 16 16">
+                                        <path d="M0 3.5A.5.5 0 0 1 .5 3h15a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 5A.5.5 0 0 1 .5 8h15a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H.5a.5.5 0 0 1-.5-.5zm0 4a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5" />
+                                    </svg>
+                                    <div>
+                                        <button href="#" type="submit" class="btn btn-link" formaction="@Url.Action("ViewSend", "Send", new { download = "1", tref = @itm.tenderref, fname = @itm.upload_file })">@itm.upload_file</button>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        <div class="col">
+                        </div>
+                    </div>
+                    <br />
+
+                    <div class="row">
+                        <h6><span>Location / Meter uploaded details</span></h6>
+
+                        @{
+                            if (ViewBag.Result.ermDetailNHH != null)
+                            {
+                                if (ViewBag.Result.ermDetailNHH.Count > 0)
+                                {
+                                    <div class="tableFixHead" style="height: 300px; overflow-x: auto;">
+                                        <table class="table-sm table-bordered table-striped mb-0 text-nowrap">
+                                            <thead>
+                                                <tr>
+                                                    @{
+                                                        foreach (string header in @ViewBag.nhhHeader)
+                                                        {
+                                                            <th scope="col">@header</th>
+                                                        }
+                                                    }
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    foreach (var item in ViewBag.Result.ermDetailNHH)
+                                                    {
+                                                        <tr>
+                                                            <td>@item.Location_Ref</td>
+                                                            <td>@item.Client_Ref</td>
+                                                            <td>@item.Address1</td>
+                                                            <td>@item.Address2</td>
+                                                            <td>@item.Address3</td>
+                                                            <td>@item.Address4</td>
+                                                            <td>@item.Address5</td>
+                                                            <td>@item.Postcode</td>
+                                                            <td>@item.Msn</td>
+                                                            <td>@item.Mpanfull</td>
+                                                            <td>@item.Profile</td>
+                                                            <td>@item.Mtc</td>
+                                                            <td>@item.Llf</td>
+                                                            <td>@item.Distributor_ID</td>
+                                                            <td>@item.Mpan_Core</td>
+                                                            <td>@item.Mpan_Status</td>
+                                                            <td>@item.Day_kWh</td>
+                                                            <td>@item.Night_kWh</td>
+                                                            <td>@item.Evening_kWh</td>
+                                                            <td>@item.Peak_kWh</td>
+                                                            <td>@item.OffPeak_kWh</td>
+                                                            <td>@item.Total_kWh</td>
+                                                            <td>@item.kVa</td>
+                                                            <td>@item.Start_Date</td>
+                                                            <td>@item.Payment_Method</td>
+                                                            <td>@item.Payment_Duration</td>
+                                                            <td>@item.Supplier</td>
+                                                            <td>@item.LastBill_Date</td>
+                                                            <td>@item.LastBill_Date_Supplier</td>
+                                                            <td>@item.StandingCharge_penceorday</td>
+                                                            <td>@item.DayRate</td>
+                                                            <td>@item.NightRate</td>
+                                                            <td>@item.EveningRate</td>
+                                                            <td>@item.AvailRate</td>
+                                                            <td>@item.PeakDecjan</td>
+                                                            <td>@item.PeakNovfeb</td>
+                                                            <td>@item.PeakOther</td>
+                                                            <td>@item.OffPeak</td>
+                                                            <td>@item.Other</td>
+                                                            <td>@item.MeteringCharge_penceorday</td>
+                                                            <td>@item.COMMSCharge_penceorday</td>
+                                                            <td>@item.SettlementAgencyCharge_penceorday</td>
+                                                            <td>@item.MeterAdministratorAgentCharge_penceorday</td>
+                                                            <td>@item.NonEnergy_penceorday</td>
+                                                            <td>@item.UMSCharge_penceorday</td>
+                                                            <td>@item.TNUosFixedDailyCharge_penceorday</td>
+                                                            <td>@item.IntelligentAnalytics_penceorday</td>
+                                                            <td>@item.RenewableObligation_penceorday</td>
+                                                            <td>@item.NuclearRABLevy_penceorday</td>
+                                                            <td>@item.AMRCharge_penceorday</td>
+                                                            <td>@item.MeterAssetProviderMAPCharge_penceorday</td>
+                                                            <td>@item.DataCollectorDataAggregator_penceorday</td>
+                                                            <td>@item.MSPUnitCharge_penceorday</td>
+                                                            <td>@item.MeterServiceAdvancedCharge_penceorday</td>
+                                                            <td>@item.SiteFee_penceorday</td>
+                                                            <td>@item.DayAheadPremium_penceorday</td>
+                                                            <td>@item.REGO_penceorday</td>
+                                                            <td>@item.CfdCharge_penceorday</td>
+                                                            <td>@item.GreengasLevyCharge_penceorday</td>
+                                                            <td>@item.DataServicesAdvanced_penceorday</td>
+                                                            <td>@item.Remarks</td>
+                                                            <td>@item.ERMRemarks</td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                            }
+
+                            if (ViewBag.Result.ermDetailGAS != null)
+                            {
+                                if (ViewBag.Result.ermDetailGAS.Count > 0)
+                                {
+                                    <div class="row">
+                                        <div class="tableFixHead" style="height: 300px; overflow-x: auto;">
+                                            <table class="table-sm table-bordered table-striped mb-0 text-nowrap">
+                                                <thead>
+                                                    <tr>
+                                                        @{
+                                                            foreach (string header in @ViewBag.gasHeader)
+                                                            {
+                                                                <th scope="col">@header</th>
+                                                            }
+                                                        }
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @{
+                                                        foreach (var item in ViewBag.Result.ermDetailGAS)
+                                                        {
+                                                            <tr>
+                                                                <td>@item.Location_Ref</td>
+                                                                <td>@item.Client_Ref</td>
+                                                                <td>@item.Address1</td>
+                                                                <td>@item.Address2</td>
+                                                                <td>@item.Address3</td>
+                                                                <td>@item.Address4</td>
+                                                                <td>@item.Address5</td>
+                                                                <td>@item.Postcode</td>
+                                                                <td>@item.Msn</td>
+                                                                <td>@item.Mprn</td>
+                                                                <td>@item.kWh</td>
+                                                                <td>@item.Startdate</td>
+                                                                <td>@item.Payment_method</td>
+                                                                <td>@item.Payment_duration</td>
+                                                                <td>@item.SuppId</td>
+                                                                <td>@item.Last_bill_date</td>
+                                                                <td>@item.Last_bill_date_supp</td>
+                                                                <td>@item.Standing_charge_penceperday</td>
+                                                                <td>@item.Day_Rate</td>
+                                                                <td>@item.Peak_Decjan</td>
+                                                                <td>@item.Peak_Novfeb</td>
+                                                                <td>@item.Peak_Other</td>
+                                                                <td>@item.Offpeak</td>
+                                                                <td>@item.Other</td>
+                                                                <td>@item.DistCommodity_penceperday</td>
+                                                                <td>@item.MeteringCharge_penceperday</td>
+                                                                <td>@item.DistributionSystemCapacity_penceperday</td>
+                                                                <td>@item.ManagementFee_penceprday</td>
+                                                                <td>@item.DistFixed_penceperday</td>
+                                                                <td>@item.Unidentifiedgas_penceperday</td>
+                                                                <td>@item.TransportFee_penceperday</td>
+                                                                <td>@item.AMRCharge_penceperday</td>
+                                                                <td>@item.DistCustomerCapacity_penceprday</td>
+                                                                <td>@item.SiteFee_penceprday</td>
+                                                                <td>@item.Remarks</td>
+                                                                <td>@item.ERMRemarks</td>
+                                                            </tr>
+                                                        }
+                                                    }
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        }
+                    </div>
+                    <br />
+
+                    <div class="row">
+                        <h6><span>Analysis Templates</span></h6>
+                        @{ 
+                            if (@ViewBag.ermAnalysishdr_at != null)
+                            {
+                                foreach (var itm in @ViewBag.ermAnalysishdr_at)
+                                {
+                                <div class="row">
+                                <div class="col">
+                                    <div>
+                                        <button href="#" type="submit" class="btn btn-link" formaction="@Url.Action("ViewSend", "Send", new { download = "1", tref = @itm.tenderref, fname = @itm.filename })">@itm.filename</button>
+                                    </div>
+                                </div>
+                                </div>
+                                    }
+                                }
+                            }
+
+                    </div>
+                    <br />
+
+                    <div class="row">
+                        <h6><span>Multi - Analysis Templates</span></h6>
+                        @{
+                            if (@ViewBag.ermMltiAnalysishdr_at != null)
+                            {
+                                foreach (var itm in @ViewBag.ermMltiAnalysishdr_at)
+                                {
+                                <div class="row">
+                                    <div class="col">
+                                        <div>
+                                            <button href="#" type="submit" class="btn btn-link" formaction="@Url.Action("ViewSend", "Send", new { download = "1", tref = @itm.tenderref, fname = @itm.filename })">@itm.filename</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                    }
+                                }
+                            }
+                    </div>
+
+                </div>
+            </div>
+
+            <!--UPLOAD-->
+            <div class="modal modal-lg" id="editModal" role="dialog" aria-labelledby="edit" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title alert-heading" id="editHeader">Edit</h4>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="tid" />
+                            <div class="row">
+                                <div class="col">
+                                    <label for="formFileSm" class="form-label">CNB No</label>
+                                    <input class="form-control form-control-sm" id="formFileSm" name="edtcnbno" type="text" value="@{if (@ViewBag.edtResult != null) { @ViewBag.edtResult.ermHeader.CnbNo }
+                                    } ">
+                                    <div class="invalid-feedback">File upload, required !</div>
+                                </div>
+                                <div class="col">
+                                    Utility
+                                    <select class="form-select" name="edtsupplyType" id="edtsupplyType" aria-label="Default select example">
+                                        <option value="">Select</option>
+                                        <option value="1" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.supplytype == "1") { @ViewBag.isSelected  } }}>
+                                            Electric - Half Hourly
+                                        </option>
+                                        <option value="2" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.supplytype == "2") { @ViewBag.isSelected  } }}>
+                                            Electric - Non Half Hourly
+                                        </option>
+                                        <option value="3" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.supplytype == "3") { @ViewBag.isSelected  } }}>
+                                            Gas
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col">
+                                    <label for="formFileSm" class="form-label">Commissions</label>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" id="poundSign">£</span>
+                                        </div>
+                                        <input class="form-control form-control-sm" name="edtcommissions" value="@{ if (@ViewBag.edtResult != null)
+                                            { @ViewBag.edtResult.ermTender.commission;
+                                            } } " required>
+                                    </div>
+                                    <div class="invalid-feedback">Commission, required !</div>
+                                </div>
+                                <div class="col">
+                                    <label for="formFileSm" class="form-label">&nbsp;</label>
+                                    <select class="form-control form-control-sm" name="edtcommissionstype" id="edtcommType" aria-label="Default select example" style="width:180px;" onchange="changePoundsign();">
+                                        <option value="1" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.commission_type == "1") { @ViewBag.isSelected  ; } }}>
+                                            Commissions £/pa
+                                        </option>
+                                        <option value="2" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.commission_type == "2") { @ViewBag.isSelected  ; } }}>
+                                            Commissions p/kwh
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    Fuel Type
+                                    <div class="input-group mb-5">
+                                        <input class="form-check-input" type="checkbox" value="BR" name="edtfueltype_brown" @{ if (@ViewBag.brown != null) { if (@ViewBag.brown == "BR") { @ViewBag.isChecked  ; } }}>
+                                        <label class="form-check-label" for="fueltype_brown">Brown</label>&nbsp;
+                                        <input class="form-check-input" type="checkbox" value="GR" name="edtfueltype_green" @{ if (@ViewBag.green != null) { if (@ViewBag.green == "GR") { @ViewBag.isChecked  ; } }}>
+                                        <label class="form-check-label" for="fueltype_green">Green</label>&nbsp;
+                                        <input class="form-check-input" type="checkbox" value="CA" name="edtfueltype_carbon" @{ if (@ViewBag.eco != null) { if (@ViewBag.eco == "CA") { @ViewBag.isChecked  ; } }}>
+                                        <label class="form-check-label" for="fueltype_carbon">Carbon Zero Gas - Ecotricity</label>
+                                        <input class="form-check-input" type="checkbox" value="SG" name="edtfueltype_selectgreen" @{ if (@ViewBag.selectgreen != null) { if (@ViewBag.selectgreen == "SG") { @ViewBag.isChecked  ; } }}>
+                                        <label class="form-check-label" for="fueltype_carbon">Select Green</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    Newlon DPS
+                                    <select class="form-select" name="edtnewlondps" aria-label="Default select example" required>
+                                        <option value="">Select</option>
+                                        <option value="N" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.newlondps == "N") { @ViewBag.isSelected  ; } }}>No</option>
+                                        <option value="Y" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.newlondps == "Y") { @ViewBag.isSelected  ; } }}>Yes</option>
+                                    </select>
+                                    <div class="invalid-feedback">Newlon DPS, required !</div>
+                                </div>
+                                <div class="col">
+                                    Analysis AQ
+                                    <select class="form-select" name="edtanalysisaq" aria-label="Default select example" required>
+                                        <option value="">Select</option>
+                                        <option value="MONAR" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.analysisaq == "MONAR") { @ViewBag.isSelected  ; } }}>Monarch</option>
+                                        <option value="SUPPL" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.analysisaq == "SUPPL") { @ViewBag.isSelected  ; } }}>Supplier</option>
+                                        <option value="HHDAT" @{ if (@ViewBag.NewTender != null) { if (@ViewBag.edtResult.ermTender.analysisaq == "HHDAT") { @ViewBag.isSelected  ; } }}>Half-Hourly Data</option>
+                                    </select>
+                                    <div class="invalid-feedback">Analysis AQ, required !</div>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    Matrix Pricing
+                                    <select class="form-select" name="edtfillers" aria-label="Default select example" required>
+                                        <option value="">Select</option>
+                                        <option value="N" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.fillers == "N") { @ViewBag.isSelected  ; } }}>No</option>
+                                        <option value="Y" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermTender.fillers == "Y") { @ViewBag.isSelected  ; } }}>Yes</option>
+                                    </select>
+                                    <div class="invalid-feedback">Fillers, required !</div>
+                                </div>
+                                <div class="col">
+                                    MOP Agreement in place
+                                    <select class="form-select" name="edtmopagreement" aria-label="Default select example" required>
+                                        <option value="">Select</option>
+                                        <option value="N" selected>No</option>
+                                        <option value="Y">Yes</option>
+                                    </select>
+                                    <div class="invalid-feedback">MOP agreement, required !</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-sm btn-primary" formaction="@Url.Action("ViewSend", "Send", new { uploadEdit = "1" })">Edit</button>
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="dismissEditModal()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--REQUIREMENT-->
+            <div class="modal modal-lg" id="reqModal" role="dialog" aria-labelledby="reqModaledit" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title alert-heading" id="reqeditHeader">Edit</h4>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="edttid" />
+                            <div class="row">
+                                <div class="col">
+                                    <label for="formFileSm" class="form-label">Company Registration</label>
+                                    <input class="form-control form-control-sm" type="text" name="edtreq_companyreg" value="@ViewBag.edtResult.ermTender.comp_reg" readonly>
+                                    <div class="invalid-feedback">Company registration, required !</div>
+                                </div>
+                                <div class="col">
+                                    Energy Types(s) - @ViewBag.edtResult.ermRequirements.EnergyType
+                                    <select class="form-select" name="edtreq_energytype" aria-label="Default select example">
+                                        <option value="">Select</option>
+                                        <option value="1" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermRequirements.EnergyType == "1") { @ViewBag.isSelected  ; } }}>Electric</option>
+                                        <option value="2" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermRequirements.EnergyType == "2") { @ViewBag.isSelected  ; } }}>Gas</option>
+                                        <option value="3" @{ if (@ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermRequirements.EnergyType == "3") { @ViewBag.isSelected  ; } }}>Water</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col">
+                                    <label for="formFileSm" class="form-label">Payment Terms (s)</label>
+                                    <select class="form-select" id="req_paymentterms" name="edtreq_paymentterms" aria-label="Default select example">
+                                        <option value="">Select</option>
+                                        <option value="1" @{ if (ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermRequirements.PaymentTerms == "1") { @ViewBag.isSelected  ; } }}>BACS</option>
+                                        <option value="2" @{ if (ViewBag.edtResult != null) { if (@ViewBag.edtResult.ermRequirements.PaymentTerms == "2") { @ViewBag.isSelected  ; } }}>DD</option>
+                                    </select>
+
+                                </div>
+                                <div class="col">
+                                    <label for="formFileSm" class="form-label">Contract Types</label>
+                                    <input class="form-control form-control-sm" name="edtreq_contracttype" type="text" value="Fixed" readonly>
+                                    <div class="invalid-feedback">Contract type, required !</div>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    Included Commission
+                                    <input class="form-control form-control-sm" name="edtreq_includedcommission" type="text" value="@ViewBag.edtResult.ermRequirements.IncludedCommission" readonly>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    Payment Durations (s)
+                                    <input class="form-control form-control-sm" id="edtreq_paymentduration" name="edtreq_paymentduration" type="text" value="@ViewBag.edtResult.ermRequirements.PaymentDuration">
+                                    <div class="invalid-feedback">Payment duration, required !</div>
+
+                                </div>
+                                <div class="col">
+                                    DC/DA Agent
+                                    <input class="form-control form-control-sm" id="edtreq_dcda" name="edtreq_dcda" type="text" value="@ViewBag.edtResult.ermRequirements.Dcda_agent">
+                                    <div class="invalid-feedback">DC / DA Agent, required !</div>
+
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    Submission Deadline
+                                    <input class="form-control" type="date" name="edtreq_subdeadline" id="edttxtSelectedDate" value="@ViewBag.edtSubmission_deadline">
+                                    <div class="invalid-feedback">Submission deadline, required !</div>
+
+                                </div>
+                                <div class="col">
+                                    Submission Email
+                                    <textarea class="form-control" name="edtreq_comment" rows="3"></textarea>
+                                    <div class="invalid-feedback">Submission deadline, required !</div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-sm btn-primary" formaction="@Url.Action("ViewSend", "Send", new { uploadEdit = "2" })">Edit</button>
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="dismissReqEditModal()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--SUPPLIER DETAILS-->
+            <div class="modal modal-lg" id="edtSuppModal" role="dialog" aria-labelledby="suppModaledit" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title alert-heading" id="suppeditHeader">Edit</h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                @{
+                                    foreach (var itm in @ViewBag.supplist)
+                                    {
+                                        <div class="col">
+                                            Supplier
+                                            <div>
+                                                <label style="color:blue">@itm.suppliername</label>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            Invitation to Tender
+                                            <div>
+                                                <label style="color:blue">@itm.InvitationToTender</label>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            Email Id's
+                                            <div>
+                                                <label style="color:blue">@itm.EmailIds</label>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="dismissSuppEditModal()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--CONTRACT DURATION-->
+            <div class="modal modal-lg" id="edtConduration" role="dialog" aria-labelledby="Conduration" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title alert-heading" id="edtCondurationHeader">Edit</h4>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col">
+                                    Contract Start Date
+                                </div>
+                                <div class="col">
+                                    Contract End Date
+                                </div>
+                                <div class="col">
+                                    Duration in Days
+                                </div>
+                            </div>
+                            @{
+                                foreach (var itm in @ViewBag.Result.ermContractDuration)
+                                {
+                                    <div class="row" style="background-color: aliceblue">
+
+                                        <div class="col">
+                                            @{
+                                                @itm.StartDate.ToString("dd/MM/yyyy")
+                                            }
+                                        </div>
+                                        <div class="col">
+                                            @{
+                                                @itm.EndDate.ToString("dd/MM/yyyy")
+                                            }
+                                        </div>
+                                        <div class="col">
+                                            @itm.Duration
+                                        </div>
+                                    </div>
+                                }
+                            }
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="dismissedtCondurationHeader()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-footer text-muted">
+        </div>
+
+    }
+    <script type="text/javascript">
+
+        function dismissEditModal() {
+            $('#editModal').modal('hide');
+        }
+
+        function showEditModal(fld, id, header) {
+            $('#editModal').modal('show');
+            document.getElementById("editHeader").innerHTML = "EDIT - " + header;
+            document.getElementsByName("tid")[0].value = id;
+        }
+
+        function showReqEditModal(fld, id, header) {
+            $('#reqModal').modal('show');
+            document.getElementById("reqeditHeader").innerHTML = "EDIT - " + header;
+            document.getElementsByName("edttid")[0].value = id;
+        }
+
+        function dismissReqEditModal() {
+            $('#reqModal').modal('hide');
+        }
+
+        function showedtConduration(fld, id, header) {
+            $('#edtConduration').modal('show');
+            document.getElementById("edtCondurationHeader").innerHTML = "EDIT - " + header;
+            document.getElementsByName("edttid")[0].value = id;
+        }
+
+        function dismissedtCondurationHeader() {
+            $('#edtConduration').modal('hide');
+        }
+
+        function showSuppEditModal(fld, id, header) {
+            $('#edtSuppModal').modal('show');
+            document.getElementById("suppeditHeader").innerHTML = "EDIT - " + header;
+            document.getElementsByName("edttid")[0].value = id;
+        }
+
+        function dismissSuppEditModal() {
+            $('#edtSuppModal').modal('hide');
+        }
+
+        function changePoundsign() {
+
+            if (document.getElementById("edtcommType").value == 1) {
+                document.getElementById("poundSign").textContent = "£";
+            }
+            else {
+                document.getElementById("poundSign").textContent = " ";
+            }
+        }
+
+    </script>
+</main>

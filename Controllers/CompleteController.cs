@@ -358,7 +358,9 @@ namespace fppErm.Controllers
 
                     foreach (string s in cSupplst)
                     {
-                        cSuppid += supplierList.Where(x => x.Text.Contains(s)).Select(x => x.Value).FirstOrDefault().ToString() + ",";
+                        var supplier_id = supplierList.Where(x => x.Text.Contains(s)).Select(x => x.Value).FirstOrDefault();
+                        //cSuppid += supplierList.Where(x => x.Text.Contains(s)).Select(x => x.Value).FirstOrDefault().ToString() + ",";
+                        cSuppid += (supplier_id != null ? supplier_id.ToString() : "0") + ",";
                     }
 
                     ViewBag.CurrentSupplier = cSuppname;
@@ -367,7 +369,9 @@ namespace fppErm.Controllers
                     while (idx < tenderAnalysis.Count)
                     {
                         string suupliername = tenderAnalysis[idx].Supplier.Trim();
-                        tenderAnalysis[idx].Supplier = supplierList.Where(x => x.Text.Contains(suupliername)).Select(x => x.Value).FirstOrDefault().ToString();
+                        var supplier_id = supplierList.Where(x => x.Text.Contains(suupliername)).Select(x => x.Value).FirstOrDefault();
+                        //tenderAnalysis[idx].Supplier = supplierList.Where(x => x.Text.Contains(suupliername)).Select(x => x.Value).FirstOrDefault().ToString();
+                        tenderAnalysis[idx].Supplier = (supplier_id != null ? supplier_id.ToString() : "0");
                         tenderAnalysis[idx].MasErmTender = res.id;
                         tenderAnalysis[idx].cusr = username;
                         tenderAnalysis[idx].uusr = "";

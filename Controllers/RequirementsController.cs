@@ -29,7 +29,7 @@ namespace fppErm.Controllers
             {
                 return RedirectToAction("Login", "Home");
             }
-
+            ViewBag.asapState =        "hidden";
             ViewBag.suppandates =      Request.QueryString["suppandates"] != null ? Request.QueryString["suppandates"] : "0";
             NewTenderModel newtender = (NewTenderModel)TempData["NEWTENDER"];
 
@@ -62,11 +62,12 @@ namespace fppErm.Controllers
                                 item.type == 5 ||
                                 item.type == 6)
                             {
-                                svalue = item.type == 1 ? "E" : item.type == 4 ? "E/G" : item.type == 5 ? "E/G/W" : item.type == 6 ? "E/W" : "";
+                                //svalue = item.type == 1 ? "E" : item.type == 4 ? "E/G" : item.type == 5 ? "E/G/W" : item.type == 6 ? "E/W" : "";
                                 suppList1.Add(new MasErmSupplierModel()
                                 {
-                                    id = item.id,
-                                    name = item.name + " (" + svalue + ")"
+                                    id =    item.id,
+                                    //name = item.name + " (" + svalue + ")"
+                                    name =  item.name
                                 });
                             }
                         }
@@ -81,8 +82,8 @@ namespace fppErm.Controllers
                             {
                                 suppList1.Add(new MasErmSupplierModel()
                                 {
-                                    id = item.id,
-                                    name = item.name
+                                    id =    item.id,
+                                    name =  item.name
                                 });
                             }
 
@@ -236,7 +237,6 @@ namespace fppErm.Controllers
                         }
                     }
 
-
                     if (ssModel.id > 0)
                     {
                         ssModel.invitation_subject = Request.Form["invitationtotender"];
@@ -270,9 +270,13 @@ namespace fppErm.Controllers
                     ViewBag.companyreg =                newtender.uploadPage.companyreg;
 
                     //Elec-1, Gas-2, Water-3
-                    ViewBag.req_energytype =            newtender.uploadPage.commissions_type.Equals("1") ? "1" :
-                                                                newtender.uploadPage.commissions_type.Equals("2") ? "1" :
-                                                                    newtender.uploadPage.commissions_type.Equals("3") ? "2" : "3";
+                    //ViewBag.req_energytype =            newtender.uploadPage.commissions_type.Equals("1") ? "1" :
+                    //                                            newtender.uploadPage.commissions_type.Equals("2") ? "1" :
+                    //                                                newtender.uploadPage.commissions_type.Equals("3") ? "2" : "3";
+
+                    ViewBag.req_energytype =            newtender.uploadPage.supplytype.Equals("1") ? "1" :
+                                                        newtender.uploadPage.supplytype.Equals("2") ? "1" :
+                                                        newtender.uploadPage.supplytype.Equals("3") ? "2" : "3";
 
                     if (newtender.uploadPage.commissions_type.Equals("1"))
                         ViewBag.IncludeCommission = "£ " + newtender.uploadPage.commissions + "( £/pa )";
@@ -298,10 +302,111 @@ namespace fppErm.Controllers
                     //var currsupplier =      ((List<SelectListItem>)TempData["supplierList"]).Where(i => i.Value == newtender.uploadPage.currentsupplier).FirstOrDefault();
                     var currsupplier = ((List<SelectListItem>)ViewBag.supplierList).Where(i => i.Value == ssModel.id.ToString()).FirstOrDefault();
 
-                    //int total_noofsites =   masTender.MasErmTenderMsnModel_s.Count();
                     int total_noofsites = masTender.supplytype.Equals("1") ? masTender.TrnERMTenderDetails.Count() :
                                           masTender.supplytype.Equals("2") ? masTender.TrnERMTenderDetails.Count() :
                                           masTender.supplytype.Equals("3") ? masTender.TrnERMTenderDetailsGAS.Count() : 0;
+
+                    if (masTender.supplytype.Equals("1") || masTender.supplytype.Equals("2"))
+                    {
+                        //Get payment method & duration for elec.
+                        var pmElec = masTender.TrnERMTenderDetails.Select(x => x.Payment_Method).Distinct().ToList();
+                        if (pmElec.Count == 1)
+                        {
+                            string s = pmElec[0].ToString().ToLower().Equals("bacs") ? "1" : "2";
+                            ViewBag.req_paymentterms = s;
+                        }
+                        else if (pmElec.Count > 1)
+                        {
+
+                        }
+
+                        var pdElec = masTender.TrnERMTenderDetails.Select(x => x.Payment_Duration).Distinct().ToList();
+                        if (pdElec.Count == 1)
+                        {
+                            string s = pdElec[0].ToString().ToLower();
+                            ViewBag.req_paymentduration = s;
+                        }
+                        else if (pdElec.Count > 1)
+                        {
+
+                        }
+                        var suppEle = masTender.TrnERMTenderDetails.Select(x => x.Supplier).Distinct().ToList();
+                        if (suppEle.Count == 1)
+                        {
+                            string s = suppEle[0].ToString().ToLower();
+                            ViewBag.supplierList = suppList1.Where(i => i.name.ToLower().Trim() == s.ToLower().Trim()).Select(x => new SelectListItem { Value = x.id.ToString(), Text = x.name }).ToList();
+                        }
+                        else if (suppEle.Count > 1)
+                        {
+
+                        }
+
+                        var start_date = masTender.TrnERMTenderDetails.Select(x => x.Start_Date.ToLower()).Distinct().ToList();
+                        if (start_date.Count == 1)
+                        {
+                            string s = Convert.ToDateTime(start_date[0].Trim()).ToString("yyyy-MM-dd");
+                            ViewBag.req_contractstartdate = s;
+                        }
+                        else if (start_date.Contains("asap"))
+                        {
+                            ViewBag.asapState = "Visible";
+                        }
+                        else if (start_date.Count() > 1)
+                        {
+
+                        }
+
+                    }
+                    else if (masTender.supplytype == "3")
+                    {
+                        //Get payment method & duration for gas.
+                        var pmGas = masTender.TrnERMTenderDetailsGAS.Select(x => x.Payment_method).Distinct().ToList();
+                        if (pmGas.Count == 1)
+                        {
+                            string s = pmGas[0].ToString().ToLower().Equals("bacs") ? "1" : "2";
+                            ViewBag.req_paymentterms = s;
+                        }
+                        else if (pmGas.Count > 1)
+                        {
+
+                        }
+                        var pdGas = masTender.TrnERMTenderDetailsGAS.Select(x => x.Payment_duration).Distinct().ToList();
+                        if (pdGas.Count == 1)
+                        {
+                            string s = pdGas[0].ToString().ToLower();
+                            ViewBag.req_paymentduration = s;
+                        }
+                        else if (pdGas.Count > 1)
+                        {
+
+                        }
+                        var suppGas = masTender.TrnERMTenderDetailsGAS.Select(x => x.SuppId).Distinct().ToList();
+                        if (suppGas.Count == 1)
+                        {
+                            string s = suppGas[0].ToString().ToLower();
+                            ViewBag.supplierList = suppList1.Where(i => i.name.ToLower().Trim() == s.ToLower().Trim()).Select(x => new SelectListItem { Value = x.id.ToString(), Text = x.name }).ToList();
+                        }
+                        else if (suppGas.Count > 1)
+                        {
+
+                        }
+
+                        var start_date = masTender.TrnERMTenderDetailsGAS.Select(x => x.Startdate.ToLower()).Distinct().ToList();
+                        if (start_date.Count == 1)
+                        {
+                            string s =                      Convert.ToDateTime(start_date[0].Trim()).ToString("yyyy-MM-dd");
+                            ViewBag.req_contractstartdate = s;
+                        }
+                        else if (start_date.Contains("asap"))
+                        {
+                            ViewBag.asapState = "Visible";
+                        }
+                        else if (start_date.Count > 1)
+                        {
+
+                        }
+
+                    }
 
                     if (currsupplier != null && ssModel != null)
                     {

@@ -1,0 +1,59 @@
+﻿Build Version 1.11
+------------------
+#
+#
+Dated on 10/11/2026
+#
+#
+ISSUE:	Not fixed, I have just raised a new invite for cornerstone and the full site list dd not pull through , see MON-00200 , 
+		I have attached for cornerstone where only20-30 sites out of 50 have been pulled through on analysis template
+
+FIX:	Not an Issue: Checking the source file for corner stone, the file “Cornerstone Brown 12 months asap renewal.xlsx” has the Meter Type 
+		column blank. System checks for the column to validate the meter type. Please populate with the value NHH / HH.
+#
+#
+ISSUE:	The KVA value is pulling through consumption values on the current section see below in yellow, if the value is 0 then please can this
+		be blank. See attached for cornerstone.
+
+FIX:	Clarification: Changing 0.00 to blank will impact formulas with #NA embedded to the excel sheet. Let me know? if you still want to
+		apply blank values.
+#
+#
+ISSUE:	I have also run a tender for magenta under MON-001933and have the following to feed back on the availability , the analysis template 
+		does not copy over the availability from the quote from EDF, see below it is 0.00 on the analysis but to find the correct value the 
+		energy tender portal needs to copy over values from cell BD and the following calculation. ' availability charge rate X 365 / 1200' 
+		the top value should be £3.222037 per month.
+		Side note, the magenta file was 24 months green but the analysis was pulling through 12 months option 
+
+FIX:	Fixed: CNb # MON-MON-001933 – Fixed pulling 24 monhts. Applied the formula if the Availability Chare UOM = “P/KWH/DAY”
+#
+#
+ISSUE:	The analysis template was copying values over from the tender's template when it should be converting the values in the values in 
+		purple below into £ per KVA per month by doing the following ( avail rate X 365 /12)  the below is'nt the best example though on 
+		Magenta because the tariffs were sent up wrong and the user inserted the £ per month value  as pence incorrectly, this is a data 
+		cleanse activity that is being worked on. I explain further below with a better example with grwp..
+
+FIX:	Fixed : Applied the formula to calculate the £ per KVA per month.
+#
+#
+ISSUE:	An ideal scenario would be Grwp Cynefin, where the data is correct , see below for MON-001948 where he availability Is not being 
+		converted correctly and should be converted as follows ( avail rate X 365 /12), the below it looks like the energy portal is just 
+		copying over.
+
+FIX:	Fixed : Applied the formula to calculate the £ per KVA per month.
+#
+#
+ISSUE:	Also the availability KVA units is not being copied over correctly see below total kwh is copied over, values in yellow should be 
+		copied over, if any which are above 300 KVA are copied over this should be highlighted during the validation checks as it is highly 
+		unlikely our sites will have KVA this high.
+
+FIX:	CNB # MON-001948 – Fixed the code to update kVa values, any values above 300 will be highlighted.
+#
+#
+ISSUE:	This is working however when the delete option is selected, please can a tab appearing saying ' are you sure you want to delete' or
+		'please confirm you want to delete' this is to avoid any mis clicks on the delete section as it is right next to the comments button 
+		and I imagine some users will accidentally click on delete instead of edit comments or something along those lines.
+
+FIX:	Completed, adding a dialog requesting for user confirmation..
+
+

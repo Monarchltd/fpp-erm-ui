@@ -83,19 +83,21 @@
                         </div>
                         <div class="col">
                             Utility (Energy Type)
-                            <P>@ViewBag.HhnhhGas</P>
+                            <div>
+                                <label style="color:blue">@ViewBag.HhnhhGas</label>
+                            </div>
                         </div>
                         <div class="col">
                             Commissions
-                            <P>@ViewBag.Result.ermTender.commission</P>
-                            @*Current Supplier
-                        <p>@ViewBag.Result.ermTender.supplier</p>*@
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermTender.commission</label>
+                            </div>
                         </div>
                         <div class="col">
                             Newlon DPS
-                            <P>@ViewBag.Result.ermTender.newlondps</P>
-                            @*Company Reg
-                        <P>@ViewBag.Result.ermTender.comp_reg</P>*@
+                            <div>
+                                <label style="color:blue">@ViewBag.Result.ermTender.newlondps</label>
+                            </div>
                         </div>
                         <div class="col">
                             Fuel Type
@@ -125,9 +127,9 @@
                             </div>
 
                             @*End Date / Length
-                        <div>
-                            <label style="color:blue">@ViewBag.Result.ermRequirements.PaymentDuration</label>
-                        </div>*@
+                <div>
+                    <label style="color:blue">@ViewBag.Result.ermRequirements.PaymentDuration</label>
+                </div>*@
                         </div>
                         <div class="col">
                         </div>
@@ -167,7 +169,6 @@
                             </div>
                         </div>
                     </div>
-
                     <br />
 
                     <div class="row" style="background-color: aliceblue">
@@ -246,7 +247,6 @@
                         <div class="col">
                         </div>
                     </div>
-
                     <br />
 
                     <div class="row">
@@ -288,7 +288,6 @@
                             }
                         }
                     </div>
-
                     <br />
 
                     <div class="row" style="background-color: aliceblue">
@@ -304,60 +303,62 @@
                             Contract Start Date
                         </div>
                         <div class="col">
-                            Conytract End Date
+                            Contract End Date
                         </div>
                         <div class="col">
                             Duration in days
                         </div>
                         <div class="col">
                             Contract Duration (s)
-                            <div>
-                                <label style="color:blue">@ViewBag.Result.ermRequirements.ContractDuration</label>
-                            </div>
                         </div>
                         <div class="col">
                             Contract Start Date
-                            <div>
-                                <label style="color:blue">
-                                    @{
-                                        @ViewBag.Result.ermRequirements.Contract_startdate.ToString("dd/MM/yyyy")
-                                    }
-                                </label>
-                            </div>
                         </div>
                         <div class="col">
                             Contract End Date
-                            <div>
-                                <label style="color:blue">@{ @ViewBag.Result.ermRequirements.Contract_enddate.ToString("dd/MM/yyyy") }</label>
-                            </div>
                         </div>
                     </div>
                     @{
+                        bool bflag = true;
                         foreach (var itm in @ViewBag.Result.ermContractDuration)
                         {
-                            <div class="row" style="background-color: aliceblue">
+                            <div class="row" style="background-color: aliceblue;">
 
                                 <div class="col">
                                     @{
-                                        @itm.StartDate.ToString("dd/MM/yyyy")
+                                        <label style="color:blue">@itm.StartDate.ToString("dd/MM/yyyy")</label>
                                     }
                                 </div>
-                                <div class="col">
+                                <div class="col justify-content-start">
                                     @{
-                                        @itm.EndDate.ToString("dd/MM/yyyy")
+                                        <label style="color:blue">@itm.EndDate.ToString("dd/MM/yyyy")</label>
                                     }
                                 </div>
                                 <div class="col">
-                                    @itm.Duration
+                                    <label style="color:blue">@itm.Duration</label>
                                 </div>
                                 <div class="col">
+                                    @if (bflag)
+                                    {
+                                        <label style="color:blue">@ViewBag.Result.ermRequirements.ContractDuration</label>
+                                    }
                                 </div>
                                 <div class="col">
+                                    @if (bflag)
+                                    {
+                                        <label style="color:blue">@ViewBag.Result.ermRequirements.Contract_startdate.ToString("dd/MM/yyyy")</label>
+                                    }
+                                </div>
+                                <div class="col">
+                                    @if (bflag)
+                                    {
+                                        <label style="color:blue">@ViewBag.Result.ermRequirements.Contract_enddate.ToString("dd/MM/yyyy")</label>
+                                    }
                                 </div>
                             </div>
+                            bflag = false;
                         }
                     }
-
                     <br />
 
                     <div class="row">
@@ -379,7 +380,6 @@
                         <div class="col">
                         </div>
                     </div>
-
                     <br />
 
                     <div class="row">
@@ -547,6 +547,47 @@
                                 }
                             }
                         }
+                    </div>
+                    <br />
+
+                    <div class="row">
+                        <h6><span>Analysis Templates</span></h6>
+                        @{ 
+                            if (@ViewBag.ermAnalysishdr_at != null)
+                            {
+                                foreach (var itm in @ViewBag.ermAnalysishdr_at)
+                                {
+                                <div class="row">
+                                <div class="col">
+                                    <div>
+                                        <button href="#" type="submit" class="btn btn-link" formaction="@Url.Action("ViewSend", "Send", new { download = "1", tref = @itm.tenderref, fname = @itm.filename })">@itm.filename</button>
+                                    </div>
+                                </div>
+                                </div>
+                                    }
+                                }
+                            }
+
+                    </div>
+                    <br />
+
+                    <div class="row">
+                        <h6><span>Multi - Analysis Templates</span></h6>
+                        @{
+                            if (@ViewBag.ermMltiAnalysishdr_at != null)
+                            {
+                                foreach (var itm in @ViewBag.ermMltiAnalysishdr_at)
+                                {
+                                <div class="row">
+                                    <div class="col">
+                                        <div>
+                                            <button href="#" type="submit" class="btn btn-link" formaction="@Url.Action("ViewSend", "Send", new { download = "1", tref = @itm.tenderref, fname = @itm.filename })">@itm.filename</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                    }
+                                }
+                            }
                     </div>
 
                 </div>

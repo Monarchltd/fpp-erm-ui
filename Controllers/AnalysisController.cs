@@ -32,6 +32,8 @@ namespace fppErm.Controllers
     public class AnalysisController : Controller
     {
         private string _baseurl = null;
+        private const string _errormessage1 = " ** Currently the Uploaded file format is not implemented. Please log a Solve IT ticket.";
+        private const string _errormessage2 = " ** Supplier price template not implemented. Please log a Solve IT ticket.";
 
         public AnalysisController()
         {
@@ -137,10 +139,12 @@ namespace fppErm.Controllers
                 if (monthfile12 != null || monthfile13 != null || monthfile14 != null ||
                     monthfile15 != null || monthfile16 != null || monthfile17 != null)
                 {
+                    ViewBag.Message = _errormessage2;
                     if (supplier.Equals("EDF Energy"))
                     {
                         try
                         {
+                            ViewBag.Message = String.Empty;
                             HttpResponseMessage response = await performProcess(filepath12, filepath13, filepath14, filepath15, filepath16, filepath17, tender_id.ToString(), type.ToString(), supplier.ToString());
                             var res = response.Content.ReadFromJsonAsync<IEnumerable<sseSCModel>>().Result;
 
@@ -172,6 +176,10 @@ namespace fppErm.Controllers
 
                                 if (res1.Count > 0 || res2.Count > 0 || res3.Count > 0)
                                     ViewBag.analyProc = true;
+                                else
+                                {
+                                    ViewBag.Message = _errormessage1;
+                                }
                             }
                         }
                         catch(TaskCanceledException ex)
@@ -184,6 +192,7 @@ namespace fppErm.Controllers
                     {
                         try
                         {
+                            ViewBag.Message = String.Empty;
                             HttpResponseMessage response = await performProcessSSE(filepath12, filepath13, filepath14, filepath15, filepath16, filepath17, tender_id.ToString(), type.ToString(), supplier.ToString());
 
                             var res = response.Content.ReadFromJsonAsync<IEnumerable<sseSCModel>>().Result;
@@ -217,9 +226,14 @@ namespace fppErm.Controllers
 
                                 if (res1.Count > 0 || res2.Count > 0 || res3.Count > 0)
                                     ViewBag.analyProc = true;
+                                else
+                                {
+                                    ViewBag.Message = _errormessage1;
+                                }
                             }
+
                         }
-                        catch(TaskCanceledException ex)
+                        catch (TaskCanceledException ex)
                         {
 
                         }
@@ -230,6 +244,7 @@ namespace fppErm.Controllers
                     {
                         try
                         {
+                            ViewBag.Message = String.Empty;
                             HttpResponseMessage response = await performProcessSSE(filepath12, filepath13, filepath14, filepath15, filepath16, filepath17, tender_id.ToString(), type.ToString(), supplier.ToString());
 
                             var res = response.Content.ReadFromJsonAsync<IEnumerable<sseSCModel>>().Result;
@@ -263,7 +278,12 @@ namespace fppErm.Controllers
 
                                 if (res1.Count > 0 || res2.Count > 0 || res3.Count > 0)
                                     ViewBag.analyProc = true;
+                                else
+                                {
+                                    ViewBag.Message = _errormessage1;
+                                }
                             }
+
                         }
                         catch (TaskCanceledException ex)
                         {
@@ -276,6 +296,7 @@ namespace fppErm.Controllers
                     {
                         try
                         {
+                            ViewBag.Message = String.Empty;
                             HttpResponseMessage response = await performProcessSSE(filepath12, filepath13, filepath14, filepath15, filepath16, filepath17, tender_id.ToString(), type.ToString(), supplier.ToString());
 
                             var res = response.Content.ReadFromJsonAsync<IEnumerable<sseSCModel>>().Result;
@@ -309,7 +330,12 @@ namespace fppErm.Controllers
 
                                 if (res1.Count > 0 || res2.Count > 0 || res3.Count > 0)
                                     ViewBag.analyProc = true;
+                                else
+                                {
+                                    ViewBag.Message = _errormessage1;
+                                }
                             }
+
                         }
                         catch (TaskCanceledException ex)
                         {
@@ -321,6 +347,7 @@ namespace fppErm.Controllers
                     {
                         try
                         {
+                            ViewBag.Message = String.Empty;
                             HttpResponseMessage response = await performProcess(filepath12, filepath13, filepath14, filepath15, filepath16, filepath17, tender_id.ToString(), type.ToString(), supplier.ToString());
 
                             var res =                       response.Content.ReadFromJsonAsync<IEnumerable<sseSCModel>>().Result;
@@ -354,7 +381,13 @@ namespace fppErm.Controllers
 
                                 if (res1.Count > 0 || res2.Count > 0 || res3.Count > 0)
                                     ViewBag.analyProc = true;
+                                else
+                                {
+                                    ViewBag.Message = _errormessage1;
+                                }
                             }
+                            
+
                         }
                         catch (TaskCanceledException ex)
                         {
@@ -495,6 +528,9 @@ namespace fppErm.Controllers
 
             StreamWriter writer =               new StreamWriter(AppDomain.CurrentDomain.BaseDirectory + "\\Uploads\\logs.txt");
 
+            nhhValidator nhhValidator =         new nhhValidator();
+            List<string> validation_result =    new List<string>();
+
             try
             {
 
@@ -552,8 +588,8 @@ namespace fppErm.Controllers
                                 DirectoryInfo di = Directory.CreateDirectory(uploadPath);
                             }
 
-                            var fileName = Path.GetFileName(model.uploadPage.uploadedFile.FileName);
-                            var path = Path.Combine(uploadPath, fileName);
+                            var fileName =  Path.GetFileName(model.uploadPage.uploadedFile.FileName);
+                            var path =      Path.Combine(uploadPath, fileName);
 
                             writer.WriteLine(AppDomain.CurrentDomain.BaseDirectory.ToString());
                             writer.WriteLine(uploadedFile.ToString());
@@ -563,12 +599,12 @@ namespace fppErm.Controllers
 
                             uploadedFile.SaveAs(destPath);
 
-                            ViewBag.Analysis = null;
-                            ViewBag.Supplytype = model.uploadPage.supplytype;
-                            ViewBag.TenderId = model.id;
+                            ViewBag.Analysis =  null;
+                            ViewBag.Supplytype =model.uploadPage.supplytype;
+                            ViewBag.TenderId =  model.id;
 
-                            HttpClient client = new HttpClient();
-                            client.BaseAddress = new Uri(_baseurl);
+                            HttpClient client =     new HttpClient();
+                            client.BaseAddress =    new Uri(_baseurl);
                             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
                             HttpResponseMessage cnbResponse = client.GetAsync("NHHValidation\\chekforcnb?cnb=" + uploadPage.cnbno).Result;
@@ -593,17 +629,17 @@ namespace fppErm.Controllers
                                 if (res.MasErmTenderHeaderModel != null)
                                 {
 
-                                    res.supplytype = uploadPage.supplytype;
-                                    res.commission = Convert.ToDecimal(uploadPage.commissions);
-                                    res.commission_type = uploadPage.commissions_type;
-                                    res.supplier = uploadPage.currentsupplier;
-                                    res.comp_reg = uploadPage.companyreg;
-                                    res.newlondps = uploadPage.newlondps;
-                                    res.fueltype = uploadPage.fueltype;
-                                    res.enddatelength = uploadPage.enddatelength;
-                                    res.analysisaq = uploadPage.analysisaq;
-                                    res.fillers = uploadPage.fillers;
-                                    res.mopagreement = uploadPage.mopagreement;
+                                    res.supplytype =        uploadPage.supplytype;
+                                    res.commission =        Convert.ToDecimal(uploadPage.commissions);
+                                    res.commission_type =   uploadPage.commissions_type;
+                                    res.supplier =          uploadPage.currentsupplier;
+                                    res.comp_reg =          uploadPage.companyreg;
+                                    res.newlondps =         uploadPage.newlondps;
+                                    res.fueltype =          uploadPage.fueltype;
+                                    res.enddatelength =     uploadPage.enddatelength;
+                                    res.analysisaq =        uploadPage.analysisaq;
+                                    res.fillers =           uploadPage.fillers;
+                                    res.mopagreement =      uploadPage.mopagreement;
                                     //res.cnbno =             uploadPage.cnbno;
                                     res.MasErmTenderHeaderModel.TenderRef = guid;
 
@@ -633,14 +669,14 @@ namespace fppErm.Controllers
                                             ViewBag.Nextpage = "false";
                                         }
 
-                                        nhhValidator nhhValidator = new nhhValidator();
-                                        var validation_result = nhhValidator.nhhValidation(res);
+                                        //nhhValidator nhhValidator = new nhhValidator();
+                                        validation_result =     nhhValidator.nhhValidation(res);
                                         if (validation_result.Count > 0)
                                         {
                                             TempData["ERROR"] = "Errors";
-                                            ViewBag.Errors = validation_result;
-                                            nextPage = false;
-                                            ViewBag.Nextpage = "false";
+                                            ViewBag.Errors =    validation_result;
+                                            nextPage =          false;
+                                            ViewBag.Nextpage =  "false";
                                         }
                                         else
                                         {
@@ -762,7 +798,8 @@ namespace fppErm.Controllers
                                         }
 
                                         gasValidator gasValidator = new gasValidator();
-                                        var validation_result = gasValidator.gasValidation(res);
+                                        //var validation_result = gasValidator.gasValidation(res);
+                                        validation_result = gasValidator.gasValidation(res);
                                         if (validation_result.Count > 0)
                                         {
                                             TempData["ERROR"] = "Errors";
@@ -832,8 +869,8 @@ namespace fppErm.Controllers
 
                 MasErmTenderModel_3 tmpAnalysis = (MasErmTenderModel_3)TempData["ANALYSIS"];
 
-                if (tmpAnalysis.TrnERMTenderDetails.Count>0 ||
-                    tmpAnalysis.TrnERMTenderDetailsGAS.Count > 0)
+                if ((tmpAnalysis.TrnERMTenderDetails.Count>0 ||
+                    tmpAnalysis.TrnERMTenderDetailsGAS.Count > 0) && validation_result.Count <= 0)
                 {
                     ViewBag.Nextpage = "true";
                 }

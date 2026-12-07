@@ -196,13 +196,15 @@
                 <div class="col">
                     @if (TempData["INFO"] != null)
                     {
-                        <p>Information: <font color="green">@TempData["INFO"]</font></p>
+                        if (TempData["INFO"].Equals("Error"))
+                        {
+                            <p>Error: <font color="red">@TempData["ERROR"]</font></p>
+                        }
+                        else
+                        {
+                            <p>Information: <font color="green">@TempData["INFO"]</font></p>
+                        }
                     }
-                    else if (TempData["ERROR"] != null)
-                    {
-                        <p>Information: <font color="red">@TempData["ERROR"]</font></p>
-                    }
-                    <p>Information: <font color="green">@TempData["INFO"]</font></p>
                 </div>
                 <div class="col">
                 </div>
@@ -225,21 +227,21 @@
             document.getElementById("poundSign").textContent = " ";
         }
 
-        function ShowProgress() {
-            document.getElementById("loader").style.display = "block";
+                    function ShowProgress() {
+                        document.getElementById("loader").style.display = "block";
 
-        };
+                    };
 
-        function changePoundsign()
-        {
+                    function changePoundsign()
+                    {
 
-            if (document.getElementById("commType").value == 1) {
-                document.getElementById("poundSign").textContent = "£";
-            }
-            else {
-                document.getElementById("poundSign").textContent = " ";
-            }
-        }
+                        if (document.getElementById("commType").value == 1) {
+                            document.getElementById("poundSign").textContent = "£";
+                        }
+                        else {
+                            document.getElementById("poundSign").textContent = " ";
+                        }
+                    }
 
     </script>
 

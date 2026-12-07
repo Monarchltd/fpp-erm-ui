@@ -43,6 +43,7 @@ namespace fppErm.Controllers
 
             ViewBag.id =            tender_id;
             string supplier_name =  "";
+            string suppTypestr =    "";
 
             //Upload edit.
             viewERMTenderModel editModel =      new viewERMTenderModel();
@@ -152,9 +153,9 @@ namespace fppErm.Controllers
 
                 switch (res.ermTender.supplytype)
                 {
-                    case "1": ViewBag.HhnhhGas = "Electric - Half Haourly"; break;
-                    case "2": ViewBag.HhnhhGas = "Electric - Non Half Haourly"; break;
-                    case "3": ViewBag.HhnhhGas = "Gas"; break;
+                    case "1": ViewBag.HhnhhGas = "Electric - Half Haourly"; suppTypestr = "Ele";  break;
+                    case "2": ViewBag.HhnhhGas = "Electric - Non Half Haourly"; suppTypestr = "Ele";  break;
+                    case "3": ViewBag.HhnhhGas = "Gas"; suppTypestr = "Gas";  break;
                     default: break;
                 }
 
@@ -180,6 +181,28 @@ namespace fppErm.Controllers
                 ViewBag.green =                 ViewBag.edtResult.ermTender.fueltype.Substring(2, 2);
                 ViewBag.eco =                   ViewBag.edtResult.ermTender.fueltype.Substring(4, 2);
                 ViewBag.selectgreen =           ViewBag.edtResult.ermTender.fueltype.Substring(6, 2);
+
+                if (res.ermAnalysisHeader != null)
+                {
+                    var analysisTemplate = res.ermAnalysisHeader.Where(x => x.filename.ToLower().Trim() == "analysistemplate").ToList();
+                    List<ErmAnalysisHeader> ermAnalysishdr_at = new List<ErmAnalysisHeader>();
+                    foreach (var analysis in analysisTemplate)
+                    {
+                        analysis.filename = "v" + analysis.version.Trim() + "_" + suppTypestr + "_AnalyzeTemplate.xlsx";
+                        ermAnalysishdr_at.Add(analysis);
+                    }
+                    ViewBag.ermAnalysishdr_at = ermAnalysishdr_at;
+
+                    var multianalysisTemplate = res.ermAnalysisHeader.Where(x => x.filename.ToLower().Trim() == "multianalysistemplate").ToList();
+                    List<ErmAnalysisHeader> ermMltiAnalysishdr_at = new List<ErmAnalysisHeader>();
+                    foreach (var analysis in multianalysisTemplate)
+                    {
+                        analysis.filename = "v" + analysis.version.Trim() + "_" + suppTypestr + "_MultiAnalyzeTemplate.xlsx";
+                        ermMltiAnalysishdr_at.Add(analysis);
+                    }
+                    ViewBag.ermMltiAnalysishdr_at = ermMltiAnalysishdr_at;
+                }
+
             }
             catch (Exception ex)
             {
@@ -208,6 +231,7 @@ namespace fppErm.Controllers
             
             ViewBag.isSelected =    "selected";
             ViewBag.isChecked =     "checked";
+
             return View();
 
         }
